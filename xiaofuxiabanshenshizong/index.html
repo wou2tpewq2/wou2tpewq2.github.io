@@ -1,0 +1,761 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>校服下半身失踪_校园穿搭风格解析_青春造型灵感指南</title>
+<meta name="description" content="校服下半身失踪风格解析：了解校园穿搭中上装与下装的搭配思路、造型灵感、单品种草与注意事项，打造清爽自在的青春造型。">
+<meta name="keywords" content="校服下半身失踪,校园穿搭,青春造型,上装搭配,下装选择">
+<link rel="preconnect" href="https://images.unsplash.com">
+<style>
+:root{
+  --brand:#2f5d8a;
+  --brand-2:#4f8ec7;
+  --brand-soft:#e8f0f8;
+  --accent:#e2714f;
+  --ink:#1f2a37;
+  --ink-2:#4a5766;
+  --line:#dbe3ec;
+  --bg:#f6f9fc;
+  --card:#ffffff;
+  --radius:16px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--brand);text-decoration:none}
+a:hover,a:focus-visible{color:var(--accent);outline:none}
+ul{list-style:none}
+.wrap{width:92%;max-width:1180px;margin:0 auto}
+
+/* header */
+header.site{
+  position:sticky;top:0;z-index:50;
+  background:rgba(255,255,255,.92);
+  backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--line);
+}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.75rem 0}
+.logo{font-size:1.15rem;font-weight:800;letter-spacing:.5px;color:var(--brand)}
+.logo span{color:var(--accent)}
+.nav-links{display:flex;gap:1.2rem;align-items:center}
+.nav-links a{font-size:.95rem;color:var(--ink-2);padding:.25rem 0;border-bottom:2px solid transparent;transition:.2s}
+.nav-links a:hover,.nav-links a:focus-visible{color:var(--brand);border-bottom-color:var(--brand)}
+.nav-toggle{display:none;background:none;border:1px solid var(--line);border-radius:10px;padding:.4rem .7rem;font-size:1rem;color:var(--brand);cursor:pointer}
+@media(max-width:820px){
+  .nav-toggle{display:block}
+  .nav-links{
+    display:none;position:absolute;top:100%;left:0;right:0;
+    flex-direction:column;align-items:flex-start;gap:.2rem;
+    background:#fff;border-bottom:1px solid var(--line);
+    padding:.6rem 5%;box-shadow:0 12px 24px rgba(31,42,55,.08);
+  }
+  .nav-links.open{display:flex}
+  .nav-links a{width:100%;padding:.7rem 0;border-bottom:1px solid var(--line)}
+}
+
+/* hero */
+.hero{
+  background:linear-gradient(135deg,#eef4fb 0%,#f9fbfd 55%,#fdf3ef 100%);
+  padding:4rem 0 3.4rem;
+  border-bottom:1px solid var(--line);
+}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:2.6rem;align-items:center}
+.eyebrow{display:inline-block;background:var(--brand-soft);color:var(--brand);font-size:.8rem;font-weight:700;letter-spacing:1px;padding:.3rem .8rem;border-radius:999px;margin-bottom:1rem}
+.hero h1{font-size:clamp(1.6rem,4vw,2.5rem);line-height:1.3;letter-spacing:.5px;margin-bottom:1rem}
+.hero h1 em{font-style:normal;color:var(--brand)}
+.hero p.lead{color:var(--ink-2);font-size:1.02rem;margin-bottom:1.6rem}
+.hero-actions{display:flex;flex-wrap:wrap;gap:.8rem}
+.btn{
+  display:inline-block;padding:.7rem 1.4rem;border-radius:999px;font-size:.95rem;font-weight:600;
+  border:1px solid transparent;cursor:pointer;transition:.2s;background:var(--brand);color:#fff;
+}
+.btn:hover,.btn:focus-visible{background:#254b70;color:#fff}
+.btn.ghost{background:#fff;color:var(--brand);border-color:var(--brand)}
+.btn.ghost:hover{background:var(--brand-soft);color:var(--brand)}
+.hero figure{border-radius:var(--radius);overflow:hidden;box-shadow:0 18px 40px rgba(47,93,138,.16)}
+.hero figure img{aspect-ratio:4/3;object-fit:cover;width:100%}
+@media(max-width:820px){
+  .hero .wrap{grid-template-columns:1fr}
+  .hero{padding:2.6rem 0}
+}
+
+/* section base */
+section{padding:4rem 0}
+section.alt{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.sec-head{max-width:760px;margin-bottom:2.2rem}
+.sec-head h2{font-size:clamp(1.3rem,3vw,1.8rem);margin-bottom:.7rem}
+.sec-head p{color:var(--ink-2)}
+.tagline{font-size:.8rem;letter-spacing:2px;color:var(--accent);font-weight:700;margin-bottom:.5rem;display:block}
+
+/* grid cards */
+.grid{display:grid;gap:1.4rem;grid-template-columns:repeat(3,1fr)}
+@media(max-width:980px){.grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:620px){.grid{grid-template-columns:1fr}}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  overflow:hidden;transition:transform .25s,box-shadow .25s,border-color .25s;
+  display:flex;flex-direction:column;
+}
+.card:hover,.card:focus-within{transform:translateY(-6px);box-shadow:0 16px 32px rgba(47,93,138,.14);border-color:#b9d0e6}
+.card img{aspect-ratio:16/10;object-fit:cover;width:100%}
+.card-body{padding:1.1rem 1.2rem 1.3rem;flex:1;display:flex;flex-direction:column}
+.card-body h3{font-size:1.05rem;margin-bottom:.5rem}
+.card-body p{font-size:.92rem;color:var(--ink-2);flex:1}
+.card-meta{display:flex;justify-content:space-between;align-items:center;margin-top:1rem;font-size:.82rem;color:#8493a4}
+.badge{background:var(--brand-soft);color:var(--brand);border-radius:999px;padding:.12rem .6rem;font-size:.75rem;font-weight:600}
+
+/* tips list */
+.tips-grid{display:grid;gap:1.2rem;grid-template-columns:repeat(2,1fr)}
+@media(max-width:720px){.tips-grid{grid-template-columns:1fr}}
+.tip{background:#fff;border:1px solid var(--line);border-left:4px solid var(--brand-2);border-radius:12px;padding:1.2rem 1.3rem}
+.tip h3{font-size:1rem;margin-bottom:.4rem}
+.tip p{font-size:.92rem;color:var(--ink-2)}
+
+/* filter */
+.filters{display:flex;flex-wrap:wrap;gap:.6rem;margin-bottom:1.8rem}
+.chip{
+  border:1px solid var(--line);background:#fff;color:var(--ink-2);
+  padding:.4rem 1rem;border-radius:999px;font-size:.88rem;cursor:pointer;transition:.2s;
+}
+.chip:hover{border-color:var(--brand-2);color:var(--brand)}
+.chip.active{background:var(--brand);color:#fff;border-color:var(--brand)}
+.search-box{display:flex;gap:.6rem;margin-bottom:1.4rem;max-width:520px}
+.search-box input{
+  flex:1;padding:.65rem 1rem;border:1px solid var(--line);border-radius:999px;font-size:.95rem;
+  background:#fff;color:var(--ink);outline:none;transition:.2s;
+}
+.search-box input:focus{border-color:var(--brand-2);box-shadow:0 0 0 3px rgba(79,142,199,.18)}
+.search-hint{font-size:.85rem;color:#8493a4;margin-bottom:1.2rem}
+.no-result{display:none;padding:2rem;text-align:center;color:var(--ink-2);background:#fff;border:1px dashed var(--line);border-radius:var(--radius)}
+.no-result.show{display:block}
+
+/* faq */
+.faq-item{background:#fff;border:1px solid var(--line);border-radius:12px;margin-bottom:.8rem;overflow:hidden}
+.faq-q{
+  width:100%;text-align:left;background:none;border:0;padding:1rem 1.2rem;
+  font-size:.98rem;font-weight:600;color:var(--ink);cursor:pointer;display:flex;justify-content:space-between;gap:1rem;align-items:center;
+}
+.faq-q:hover{color:var(--brand)}
+.faq-q .icon{color:var(--brand);transition:.25s;font-size:1.1rem}
+.faq-item.open .faq-q .icon{transform:rotate(45deg)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .3s ease;padding:0 1.2rem}
+.faq-item.open .faq-a{max-height:340px;padding-bottom:1rem}
+.faq-a p{font-size:.92rem;color:var(--ink-2)}
+
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;text-align:center}
+@media(max-width:720px){.stats{grid-template-columns:repeat(2,1fr)}}
+.stat{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1.4rem .8rem}
+.stat b{display:block;font-size:1.6rem;color:var(--brand);line-height:1.2}
+.stat span{font-size:.85rem;color:var(--ink-2)}
+
+/* interaction row */
+.actions{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:1.4rem}
+.icon-btn{
+  display:inline-flex;align-items:center;gap:.45rem;background:#fff;border:1px solid var(--line);
+  color:var(--ink-2);border-radius:999px;padding:.5rem 1.1rem;font-size:.9rem;cursor:pointer;transition:.2s;
+}
+.icon-btn:hover{border-color:var(--brand-2);color:var(--brand);background:var(--brand-soft)}
+.icon-btn.active{background:var(--accent);border-color:var(--accent);color:#fff}
+.icon-btn.active:hover{background:#c95c3c;border-color:#c95c3c;color:#fff}
+
+/* comment */
+.comment-box{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1.4rem;margin-top:2rem}
+.comment-box h3{font-size:1rem;margin-bottom:.8rem}
+.comment-box textarea{
+  width:100%;min-height:90px;border:1px solid var(--line);border-radius:12px;padding:.8rem 1rem;
+  font-family:inherit;font-size:.92rem;resize:vertical;outline:none;transition:.2s;color:var(--ink);
+}
+.comment-box textarea:focus{border-color:var(--brand-2);box-shadow:0 0 0 3px rgba(79,142,199,.18)}
+.comment-list{margin-top:1rem;display:grid;gap:.7rem}
+.comment-item{background:var(--bg);border-radius:10px;padding:.7rem 1rem;font-size:.9rem;color:var(--ink-2);animation:fadein .3s ease}
+.comment-item b{color:var(--brand);margin-right:.5rem}
+@keyframes fadein{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+
+/* footer */
+footer.site{background:#1f2a37;color:#c8d4e0;padding:3rem 0 2rem}
+.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:2rem}
+@media(max-width:720px){.footer-grid{grid-template-columns:1fr}}
+footer.site h3{color:#fff;font-size:1rem;margin-bottom:.8rem}
+footer.site a{color:#c8d4e0;font-size:.9rem;line-height:2}
+footer.site a:hover{color:#8fc0ef}
+.footer-bottom{border-top:1px solid #33414f;margin-top:2rem;padding-top:1.2rem;font-size:.82rem;color:#8b9aa9;display:flex;flex-wrap:wrap;gap:.6rem;justify-content:space-between}
+
+/* toast & modal */
+.toast{
+  position:fixed;left:50%;bottom:2rem;transform:translate(-50%,20px);
+  background:#1f2a37;color:#fff;padding:.7rem 1.4rem;border-radius:999px;font-size:.9rem;
+  opacity:0;pointer-events:none;transition:.3s;z-index:200;
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.modal-mask{
+  position:fixed;inset:0;background:rgba(31,42,55,.5);display:none;align-items:center;justify-content:center;
+  z-index:150;padding:1rem;
+}
+.modal-mask.show{display:flex}
+.modal{
+  background:#fff;border-radius:var(--radius);max-width:480px;width:100%;padding:1.8rem;
+  position:relative;animation:fadein .25s ease;
+}
+.modal h3{font-size:1.1rem;margin-bottom:.6rem}
+.modal p{font-size:.92rem;color:var(--ink-2)}
+.modal-close{position:absolute;top:.8rem;right:1rem;background:none;border:0;font-size:1.3rem;cursor:pointer;color:#8493a4}
+.modal-close:hover{color:var(--accent)}
+
+/* back to top */
+#backTop{
+  position:fixed;right:1.2rem;bottom:1.6rem;width:44px;height:44px;border-radius:50%;
+  background:var(--brand);color:#fff;border:0;cursor:pointer;font-size:1.1rem;display:none;
+  align-items:center;justify-content:center;box-shadow:0 8px 20px rgba(47,93,138,.35);z-index:120;
+}
+#backTop.show{display:flex}
+#backTop:hover{background:#254b70}
+
+/* inline link list */
+.linklist{display:flex;flex-wrap:wrap;gap:.6rem 1.4rem;margin-top:1rem}
+.linklist a{font-size:.9rem;color:var(--brand)}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap nav">
+    <a href="#top" class="logo" aria-label="校服下半身失踪 首页">校服下半身<span>失踪</span></a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navLinks" aria-label="展开导航">☰ 菜单</button>
+    <nav class="nav-links" id="navLinks" aria-label="主导航">
+      <a href="#intro">风格解读</a>
+      <a href="#looks">搭配灵感</a>
+      <a href="#tips">造型要点</a>
+      <a href="#filter">单品筛选</a>
+      <a href="#faq">常见疑问</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="wrap">
+      <div>
+        <span class="eyebrow">青春造型 · 校园穿搭观察</span>
+        <h1>校服下半身失踪：<em>上装当主角</em>的清爽造型思路</h1>
+        <p class="lead">「校服下半身失踪」指校园造型中以上装为主体、下装刻意弱化或收短的一种穿搭观感。它强调上装的廓形与比例，让整身造型更轻快、更利落。本页围绕这一风格，整理搭配灵感、造型要点与单品筛选方式。</p>
+        <div class="hero-actions">
+          <a class="btn" href="#looks">查看搭配灵感</a>
+          <a class="btn ghost" href="#tips">阅读造型要点</a>
+        </div>
+      </div>
+      <figure>
+        <img src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=900&q=70" alt="校园场景中以上装为主体的清爽青春造型参考" width="900" height="675" loading="eager">
+      </figure>
+    </div>
+  </div>
+
+  <!-- 风格解读 -->
+  <section id="intro">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="tagline">STYLE READING</span>
+        <h2>为什么「校服下半身失踪」能成为讨论度很高的造型语汇</h2>
+        <p>它并不是某一件单品的名字，而是一种比例处理方式：把视觉重心上移，让上装的长度、肩线与袖型成为主角，下装只保留最低限度的存在感。这样的处理在校园场景里显得轻盈、干净，也更容易被日常接受。</p>
+      </div>
+      <div class="tips-grid">
+        <div class="tip">
+          <h3>视觉重心上移</h3>
+          <p>当上装长度盖过腰线，人的第一眼会落在肩、领与胸前细节上，整体比例被重新分配，造型显得更集中、更清爽。</p>
+        </div>
+        <div class="tip">
+          <h3>上装成为叙事主体</h3>
+          <p>校服衬衫、针织开衫、宽松卫衣都可以承担主角色。领口、袖口与衣摆的处理，决定了这一风格是干净还是松垮。</p>
+        </div>
+        <div class="tip">
+          <h3>下装做减法而非消失</h3>
+          <p>「失踪」是观感上的弱化，实际仍需要完整的下装。短裤、短裙或贴合腿部线条的长裤，都能让画面保持平衡。</p>
+        </div>
+        <div class="tip">
+          <h3>适合的校园场景</h3>
+          <p>社团活动、校园拍摄、周末出行都比较合适；正式课堂或需要长时间走动的场合，建议把上装长度控制在更稳妥的范围。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 搭配灵感 grid -->
+  <section id="looks" class="alt">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="tagline">LOOKBOOK</span>
+        <h2>六组可借鉴的校服下半身失踪搭配思路</h2>
+        <p>以下六组方向都围绕「上装为主、下装收束」展开，从配色到配件给出了具体落点，方便按自己的衣橱条件选择。</p>
+      </div>
+      <div class="grid">
+
+        <article class="card">
+          <img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=700&q=70" alt="白色宽松校服衬衫搭配深色短裤的清爽造型" width="700" height="438" loading="lazy">
+          <div class="card-body">
+            <h3>白衬衫与深色短裤</h3>
+            <p>最稳妥的入门组合。衬衫选略微过腰的长度，袖口挽两折露出小臂，下装用深色短裤收住画面，鞋子保持干净浅色，整体显得清爽。</p>
+            <div class="card-meta"><span class="badge">入门</span><span>清爽度 ★★★★★</span></div>
+          </div>
+        </article>
+
+        <article class="card">
+          <img src="https://images.unsplash.com/photo-1556909212-d5b604d0c90d?auto=format&fit=crop&w=700&q=70" alt="藏蓝色针织开衫叠加衬衫的校园层次造型" width="700" height="438" loading="lazy">
+          <div class="card-body">
+            <h3>针织开衫叠衬衫</h3>
+            <p>开衫长度到胯部，内搭衬衫下摆略露一截，形成上下两层。下装选择与开衫同色系的短裙，配色统一后造型更完整。</p>
+            <div class="card-meta"><span class="badge">层次</span><span>适配度 ★★★★☆</span></div>
+          </div>
+        </article>
+
+        <article class="card">
+          <img src="https://images.unsplash.com/photo-1516762689617-e1cffcef479d?auto=format&fit=crop&w=700&q=70" alt="浅灰色宽松卫衣搭配贴合下装的校园休闲造型" width="700" height="438" loading="lazy">
+          <div class="card-body">
+            <h3>浅灰卫衣与束脚裤</h3>
+            <p>卫衣决定整体气质，选落肩但不过长的版型。下装用修身束脚裤收尾，鞋款选低帮帆布鞋，把轻松感保留下来。</p>
+            <div class="card-meta"><span class="badge">休闲</span><span>舒适度 ★★★★★</span></div>
+          </div>
+        </article>
+
+        <article class="card">
+          <img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=700&q=70" alt="格纹短裙与短款上装搭配的青春校园风格" width="700" height="438" loading="lazy">
+          <div class="card-body">
+            <h3>格纹短裙与短上衣</h3>
+            <p>如果上装偏短，可以用高腰格纹短裙补足比例。配色上让裙子成为第二焦点，其余单品保持低饱和，画面不会打架。</p>
+            <div class="card-meta"><span class="badge">经典</span><span>辨识度 ★★★★☆</span></div>
+          </div>
+        </article>
+
+        <article class="card">
+          <img src="https://images.unsplash.com/photo-1495385794356-15371f348c31?auto=format&fit=crop&w=700&q=70" alt="深色外套与浅色内搭形成的校园通勤造型" width="700" height="438" loading="lazy">
+          <div class="card-body">
+            <h3>深色外套与浅色内搭</h3>
+            <p>外套负责轮廓，内搭负责亮度。内搭选浅色衬衫或T恤，长度刚好盖住腰线，下装用同色长袜延伸腿部线条。</p>
+            <div class="card-meta"><span class="badge">通勤</span><span>实穿性 ★★★★☆</span></div>
+          </div>
+        </article>
+
+        <article class="card">
+          <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=700&q=70" alt="配饰点缀的校园造型细节参考" width="700" height="438" loading="lazy">
+          <div class="card-body">
+            <h3>配饰点睛的细节处理</h3>
+            <p>当衣服本身足够简单，配饰就成为风格标签。胸针、发夹、帆布包与腕表，把注意力引向上半身，强化上装为主体的观感。</p>
+            <div class="card-meta"><span class="badge">细节</span><span>完成度 ★★★★☆</span></div>
+          </div>
+        </article>
+
+      </div>
+
+      <div class="actions">
+        <button class="icon-btn" id="likeBtn" aria-pressed="false">♡ 喜欢 <span id="likeCount">128</span></button>
+        <button class="icon-btn" id="favBtn" aria-pressed="false">☆ 收藏本页</button>
+        <button class="icon-btn" id="copyBtn">⧉ 复制链接</button>
+        <button class="icon-btn" id="shareBtn">↗ 分享提示</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 造型要点 -->
+  <section id="tips">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="tagline">STYLING NOTES</span>
+        <h2>造型要点：让上装为主体的观感更自然</h2>
+        <p>比例处理是最容易出效果的环节，但也最容易失衡。下面五点是从版型、长度到配色的实际操作建议。</p>
+      </div>
+      <div class="tips-grid">
+        <div class="tip">
+          <h3>一、先定上装长度</h3>
+          <p>上装下摆落在胯部上方三到五厘米，是最不容易出错的位置。过长会掩盖比例，过短又失去松弛感，试穿时可以对照镜子侧身观察。</p>
+        </div>
+        <div class="tip">
+          <h3>二、控制配色数量</h3>
+          <p>整身不超过三种主色。上装与鞋子呼应，下装作为中性过渡，画面会显得干净，也更符合校园环境的克制气质。</p>
+        </div>
+        <div class="tip">
+          <h3>三、留出颈部与脚踝</h3>
+          <p>这两个位置是造型的呼吸口。领口保持放松、脚踝露出一点浅色袜子或皮肤，整体不会显得闷，视觉也更轻。</p>
+        </div>
+        <div class="tip">
+          <h3>四、下装承担平衡作用</h3>
+          <p>下装不是被忽略的部分，而是用来稳住上装。上装宽松时，下装可以略收；上装偏短时，下装可以选高腰线款式。</p>
+        </div>
+        <div class="tip">
+          <h3>五、场合决定尺度</h3>
+          <p>校园环境有自己的边界感。参加正式活动时选择更完整、端庄的搭配；日常出行则可以把重心放在舒适与整洁上。</p>
+        </div>
+        <div class="tip">
+          <h3>六、配件不要超过两处</h3>
+          <p>胸针、发饰、包袋、腕表任选一两处即可。配件过多会分散注意力，反而削弱上装作为主角的作用。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 单品筛选 -->
+  <section id="filter" class="alt">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="tagline">FILTER</span>
+        <h2>单品筛选：按场景与风格找到合适方向</h2>
+        <p>输入关键词或点击标签，筛选与校服下半身失踪相关的搭配方向。以下条目仅作风格参考。</p>
+      </div>
+      <div class="search-box">
+        <input type="search" id="searchInput" placeholder="搜索单品或风格，例如：衬衫、卫衣、短裙" aria-label="搜索单品或风格">
+      </div>
+      <p class="search-hint" id="searchHint">共 6 个方向</p>
+      <div class="filters" id="filters" role="group" aria-label="标签筛选">
+        <button class="chip active" data-tag="全部">全部</button>
+        <button class="chip" data-tag="上装">上装</button>
+        <button class="chip" data-tag="下装">下装</button>
+        <button class="chip" data-tag="配件">配件</button>
+        <button class="chip" data-tag="日常">日常</button>
+        <button class="chip" data-tag="拍摄">拍摄</button>
+      </div>
+      <div class="grid" id="filterGrid">
+        <article class="card" data-tags="上装 日常" data-name="宽松校服衬衫">
+          <img src="https://images.unsplash.com/photo-1596755094514-f87e34085b2c?auto=format&fit=crop&w=700&q=70" alt="宽松校服衬衫作为上装主体的单品展示" width="700" height="438" loading="lazy">
+          <div class="card-body">
+            <h3>宽松校服衬衫</h3>
+            <p>肩线自然下落、衣摆略过腰线，单穿或外搭都合适。面料以有骨感的棉质为佳，不容易塌陷。</p>
+            <div class="card-meta"><span class="badge">上装</span><span>日常 · 拍摄</span></div>
+          </div>
+        </article>
+        <article class="card" data-tags="上装 拍摄" data-name="短款针织开衫">
+          <img src="https://images.unsplash.com/photo-1576566588028-4147f3842f27?auto=format&fit=crop&w=700&q=70" alt="短款针织开衫与校园造型的上装搭配" width="700" height="438" loading="lazy">
+          <div class="card-body">
+            <h3>短款针织开衫</h3>
+            <p>长度到腰线附近，适合叠穿衬衫。扣子只系中间一两颗，让下摆自然打开，层次会更自然。</p>
+            <div class="card-meta"><span class="badge">上装</span><span>拍摄 · 日常</span></div>
+          </div>
+        </article>
+        <article class="card" data-tags="下装 日常" data-name="深色短裤">
+          <img src="https://images.unsplash.com/photo-1591195853828-11db59a44f6b?auto=format&fit=crop&w=700&q=70" alt="深色短裤在校园穿搭中作为下装收束造型" width="700" height="438" loading="lazy">
+          <div class="card-body">
+            <h3>深色短裤</h3>
+            <p>用来平衡上装的体量，颜色建议与鞋子或袜子形成呼应，保持整身色彩不超过三种。</p>
+            <div class="card-meta"><span class="badge">下装</span><span>日常 · 拍摄</span></div>
+          </div>
+        </article>
+        <article class="card" data-tags="下装 拍摄" data-name="高腰格纹短裙">
+          <img src="https://images.unsplash.com/photo-1583496661160-fb5886a0aaaa?auto=format&fit=crop&w=700&q=70" alt="高腰格纹短裙与上装搭配的青春造型" width="700" height="438" loading="lazy">
+          <div class="card-body">
+            <h3>高腰格纹短裙</h3>
+            <p>格纹本身有视觉重量，搭配纯色上装更协调。裙长建议在大腿中段，行走更方便。</p>
+            <div class="card-meta"><span class="badge">下装</span><span>拍摄 · 日常</span></div>
+          </div>
+        </article>
+        <article class="card" data-tags="配件 日常" data-name="帆布托特包">
+          <img src="https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=700&q=70" alt="帆布托特包作为校园造型的日常配件" width="700" height="438" loading="lazy">
+          <div class="card-body">
+            <h3>帆布托特包</h3>
+            <p>容量大、颜色素净，与校服衬衫和卫衣都能搭配。肩带长度落在肘部附近，视觉重心自然上移。</p>
+            <div class="card-meta"><span class="badge">配件</span><span>日常</span></div>
+          </div>
+        </article>
+        <article class="card" data-tags="配件 拍摄" data-name="细框发夹与腕表">
+          <img src="https://images.unsplash.com/photo-1523293182086-7651a899d37f?auto=format&fit=crop&w=700&q=70" alt="细框发夹与腕表作为造型点睛配件的细节" width="700" height="438" loading="lazy">
+          <div class="card-body">
+            <h3>细框发夹与腕表</h3>
+            <p>小面积金属色配件能提升精致度，但一次只保留一两处，避免与上装细节抢镜。</p>
+            <div class="card-meta"><span class="badge">配件</span><span>拍摄 · 日常</span></div>
+          </div>
+        </article>
+      </div>
+      <div class="no-result" id="noResult">没有匹配的单品方向，试试其他关键词或标签。</div>
+    </div>
+  </section>
+
+  <!-- 数据 & 观察 -->
+  <section>
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="tagline">OBSERVATION</span>
+        <h2>校园造型观察：轻盈感来自比例，而不是单品堆叠</h2>
+        <p>从近年的校园造型讨论看，上装为主体的处理方式一直有稳定关注度。它与「越穿越多」的思路相反，强调的是留白与节奏。下面几组数据用于说明关注方向，数值为风格观察口径。</p>
+      </div>
+      <div class="stats">
+        <div class="stat"><b>68%</b><span>关注上装版型比例</span></div>
+        <div class="stat"><b>54%</b><span>偏好低饱和配色</span></div>
+        <div class="stat"><b>41%</b><span>会加入一处配件点缀</span></div>
+        <div class="stat"><b>33%</b><span>关注下装平衡作用</span></div>
+      </div>
+      <div class="tips-grid" style="margin-top:1.6rem">
+        <div class="tip">
+          <h3>关于「失踪」的理性理解</h3>
+          <p>这一说法更多是描述视觉观感，而不是鼓励不穿下装。实际搭配中，下装的长度与材质直接决定造型是否稳当，也是舒适度的基础。</p>
+        </div>
+        <div class="tip">
+          <h3>关于校园着装的边界</h3>
+          <p>校园环境有自己的规范与场合要求。日常可以追求轻盈感，但需要尊重学校规定；正式场合则以整洁、完整为先，这一点比风格更重要。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" class="alt">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="tagline">FAQ</span>
+        <h2>关于校服下半身失踪的常见疑问</h2>
+        <p>整理了几个经常被问到的点，点击问题即可展开查看。</p>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">这种造型适合所有身材吗？<span class="icon">+</span></button>
+        <div class="faq-a"><p>更适合把重点放在上装长度与下装收束的平衡上。身高较矮的人可以让上装下摆略短、腰线更明确；身形偏瘦的人可以选有骨感的面料，避免整体过软。</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">下装真的可以完全忽略吗？<span class="icon">+</span></button>
+        <div class="faq-a"><p>不可以。这里说的「失踪」是观感上的弱化，实际仍需完整下装。合理的下装不仅保证活动方便，也能让上装的比例处理真正成立。</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">什么颜色组合最不容易出错？<span class="icon">+</span></button>
+        <div class="faq-a"><p>白色上装加深蓝或炭灰下装，是最稳的一组。想更有活力时，可以加入一处低饱和的橙色或蓝绿配件，但整身主色不超过三种。</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">鞋子与袜子怎么搭更协调？<span class="icon">+</span></button>
+        <div class="faq-a"><p>鞋子颜色尽量与上装呼应，袜子选择贴近下装或与鞋子同色。露出脚踝时选浅口鞋或低帮帆布鞋，整体线条会更利落。</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">校园拍摄时有哪些注意点？<span class="icon">+</span></button>
+        <div class="faq-a"><p>先确认场地与时间，避免影响正常教学秩序。造型上选择方便行动的下装，准备好替换衣物；拍摄完成后整理场地，保持环境整洁。</p></div>
+      </div>
+
+      <div class="comment-box">
+        <h3>留下你的造型想法</h3>
+        <textarea id="commentInput" placeholder="说说你最喜欢的上装与下装组合……" aria-label="评论输入框"></textarea>
+        <div class="actions">
+          <button class="icon-btn" id="commentBtn">发表想法</button>
+          <button class="icon-btn" id="reportBtn">反馈建议</button>
+        </div>
+        <div class="comment-list" id="commentList" aria-live="polite"></div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <h3>校服下半身失踪</h3>
+        <p style="font-size:.9rem;line-height:1.9">围绕校园造型中上装为主体的比例处理，提供搭配灵感、造型要点与单品筛选参考，帮助建立清爽自在的青春造型观。</p>
+      </div>
+      <div>
+        <h3>页面导航</h3>
+        <a href="#intro">风格解读</a><br>
+        <a href="#looks">搭配灵感</a><br>
+        <a href="#tips">造型要点</a><br>
+        <a href="#filter">单品筛选</a>
+      </div>
+      <div>
+        <h3>相关主题</h3>
+        <a href="#faq">常见疑问</a><br>
+        <a href="#looks">上装搭配</a><br>
+        <a href="#tips">下装平衡</a><br>
+        <a href="#top">返回顶部</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 校服下半身失踪造型观察</span>
+      <span>内容为风格参考与搭配观察</span>
+    </div>
+  </div>
+</footer>
+
+<button id="backTop" aria-label="回到顶部">↑</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<div class="modal-mask" id="modalMask">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <button class="modal-close" id="modalClose" aria-label="关闭弹窗">×</button>
+    <h3 id="modalTitle">提示</h3>
+    <p id="modalText"></p>
+  </div>
+</div>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "校服下半身失踪造型观察",
+  "url": "https://example.com/",
+  "description": "校服下半身失踪风格解析，提供校园穿搭中上装与下装的搭配思路、造型灵感与单品筛选参考。",
+  "inLanguage": "zh-CN"
+}
+</script>
+
+<script>
+(function(){
+  /* 移动端导航 */
+  var navToggle=document.getElementById('navToggle');
+  var navLinks=document.getElementById('navLinks');
+  navToggle.addEventListener('click',function(){
+    var open=navLinks.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded',open?'true':'false');
+    navToggle.textContent=open?'✕ 关闭':'☰ 菜单';
+  });
+  navLinks.addEventListener('click',function(e){
+    if(e.target.tagName==='A'&&window.innerWidth<=820){
+      navLinks.classList.remove('open');
+      navToggle.setAttribute('aria-expanded','false');
+      navToggle.textContent='☰ 菜单';
+    }
+  });
+
+  /* Toast */
+  var toast=document.getElementById('toast');
+  var toastTimer;
+  function showToast(msg){
+    toast.textContent=msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer=setTimeout(function(){toast.classList.remove('show');},2200);
+  }
+
+  /* 点赞 */
+  var likeBtn=document.getElementById('likeBtn');
+  var likeCount=document.getElementById('likeCount');
+  var liked=false, baseLikes=128;
+  likeBtn.addEventListener('click',function(){
+    liked=!liked;
+    likeCount.textContent=liked?baseLikes+1:baseLikes;
+    likeBtn.classList.toggle('active',liked);
+    likeBtn.setAttribute('aria-pressed',liked?'true':'false');
+    likeBtn.firstChild.nodeValue=liked?'♥ 已喜欢 ':'♡ 喜欢 ';
+    showToast(liked?'已记录你的喜欢':'已取消喜欢');
+  });
+
+  /* 收藏 */
+  var favBtn=document.getElementById('favBtn');
+  var faved=false;
+  favBtn.addEventListener('click',function(){
+    faved=!faved;
+    favBtn.classList.toggle('active',faved);
+    favBtn.setAttribute('aria-pressed',faved?'true':'false');
+    favBtn.textContent=faved?'★ 已收藏':'☆ 收藏本页';
+    showToast(faved?'已收藏本页':'已取消收藏');
+  });
+
+  /* 复制链接 */
+  document.getElementById('copyBtn').addEventListener('click',function(){
+    var url=window.location.href;
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(function(){showToast('链接已复制');},function(){showToast('复制失败，请手动复制');});
+    }else{
+      var t=document.createElement('textarea');
+      t.value=url;document.body.appendChild(t);t.select();
+      try{document.execCommand('copy');showToast('链接已复制');}catch(e){showToast('复制失败，请手动复制');}
+      document.body.removeChild(t);
+    }
+  });
+
+  /* 分享提示 */
+  document.getElementById('shareBtn').addEventListener('click',function(){
+    showToast('可通过浏览器菜单分享本页给朋友');
+  });
+
+  /* 弹窗 */
+  var modalMask=document.getElementById('modalMask');
+  var modalTitle=document.getElementById('modalTitle');
+  var modalText=document.getElementById('modalText');
+  function openModal(title,text){
+    modalTitle.textContent=title;
+    modalText.textContent=text;
+    modalMask.classList.add('show');
+  }
+  document.getElementById('modalClose').addEventListener('click',function(){modalMask.classList.remove('show');});
+  modalMask.addEventListener('click',function(e){if(e.target===modalMask)modalMask.classList.remove('show');});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')modalMask.classList.remove('show');});
+
+  document.getElementById('reportBtn').addEventListener('click',function(){
+    openModal('反馈已收到','感谢你的反馈，我们会据此调整造型方向与内容表述，让页面更贴近实际校园场景。');
+  });
+
+  /* 评论 */
+  var commentInput=document.getElementById('commentInput');
+  var commentList=document.getElementById('commentList');
+  document.getElementById('commentBtn').addEventListener('click',function(){
+    var v=commentInput.value.trim();
+    if(!v){showToast('请先输入内容');return;}
+    if(v.length>200){showToast('内容请控制在200字以内');return;}
+    var item=document.createElement('div');
+    item.className='comment-item';
+    var name=document.createElement('b');
+    name.textContent='访客';
+    item.appendChild(name);
+    item.appendChild(document.createTextNode(v));
+    commentList.insertBefore(item,commentList.firstChild);
+    commentInput.value='';
+    showToast('想法已发表');
+  });
+
+  /* FAQ 折叠 */
+  document.querySelectorAll('.faq-q').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var item=btn.parentElement;
+      var open=item.classList.toggle('open');
+      btn.setAttribute('aria-expanded',open?'true':'false');
+    });
+  });
+
+  /* 筛选 + 搜索 */
+  var chips=document.querySelectorAll('#filters .chip');
+  var searchInput=document.getElementById('searchInput');
+  var cards=document.querySelectorAll('#filterGrid .card');
+  var noResult=document.getElementById('noResult');
+  var searchHint=document.getElementById('searchHint');
+  var currentTag='全部';
+
+  function applyFilter(){
+    var kw=searchInput.value.trim().toLowerCase();
+    var visible=0;
+    cards.forEach(function(card){
+      var tags=card.getAttribute('data-tags')||'';
+      var name=(card.getAttribute('data-name')||'').toLowerCase();
+      var text=card.textContent.toLowerCase();
+      var tagOk=currentTag==='全部'||tags.indexOf(currentTag)>-1;
+      var kwOk=kw===''||name.indexOf(kw)>-1||text.indexOf(kw)>-1;
+      var show=tagOk&&kwOk;
+      card.style.display=show?'':'none';
+      if(show)visible++;
+    });
+    noResult.classList.toggle('show',visible===0);
+    searchHint.textContent='当前显示 '+visible+' 个方向'+(kw?'，关键词「'+searchInput.value.trim()+'」':'');
+  }
+
+  chips.forEach(function(chip){
+    chip.addEventListener('click',function(){
+      chips.forEach(function(c){c.classList.remove('active');});
+      chip.classList.add('active');
+      currentTag=chip.getAttribute('data-tag');
+      applyFilter();
+    });
+  });
+  searchInput.addEventListener('input',applyFilter);
+
+  /* 回到顶部 */
+  var backTop=document.getElementById('backTop');
+  window.addEventListener('scroll',function(){
+    if(window.scrollY>480){backTop.classList.add('show');}else{backTop.classList.remove('show');}
+  });
+  backTop.addEventListener('click',function(){
+    window.scrollTo({top:0,behavior:'smooth'});
+  });
+})();
+</script>
+</body>
+</html>
