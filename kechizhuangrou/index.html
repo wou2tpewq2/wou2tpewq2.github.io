@@ -1,0 +1,898 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>可吃庄肉的筹码穿透率指标_筹码穿透率指标实战用法_可吃庄肉的选股指标解析</title>
+<meta name="description" content="可吃庄肉的筹码穿透率指标：讲清筹码穿透率指标的计算逻辑、实战用法与选股思路，帮助投资者理解筹码穿透率指标与庄家筹码的关系。">
+<meta name="keywords" content="可吃庄肉的筹码穿透率指标,筹码穿透率指标,选股指标,庄家筹码">
+<link rel="preconnect" href="https://images.unsplash.com">
+<style>
+:root{
+  --brand:#1f6f5c;
+  --brand-2:#2fae8f;
+  --accent:#d98a2b;
+  --ink:#182a2a;
+  --ink-soft:#3f5757;
+  --line:#d9e6e2;
+  --bg:#f4faf8;
+  --card:#ffffff;
+  --radius:14px;
+  --shadow:0 8px 26px rgba(20,60,52,.08);
+  --shadow-hover:0 14px 36px rgba(20,60,52,.16);
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  margin:0;
+  font-family:"PingFang SC","Microsoft YaHei","Hiragino Sans GB",system-ui,-apple-system,sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  font-size:16px;
+}
+img{max-width:100%;height:auto;display:block;}
+a{color:var(--brand);text-decoration:none;}
+a:hover,a:focus{color:var(--brand-2);text-decoration:underline;}
+h1,h2,h3{line-height:1.35;margin:0 0 .6em;}
+h1{font-size:clamp(1.6rem,3.4vw,2.5rem);}
+h2{font-size:clamp(1.3rem,2.4vw,1.9rem);}
+h3{font-size:clamp(1.05rem,1.7vw,1.3rem);}
+p{margin:0 0 1em;}
+.wrap{width:min(1160px,92vw);margin:0 auto;}
+.skip{position:absolute;left:-999px;top:0;background:#fff;padding:.6em 1em;z-index:99;}
+.skip:focus{left:8px;top:8px;}
+
+/* 顶部导航 */
+header.site{
+  position:sticky;top:0;z-index:50;
+  background:rgba(255,255,255,.94);
+  backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--line);
+}
+.nav{
+  display:flex;align-items:center;justify-content:space-between;
+  gap:1rem;padding:.7rem 0;
+}
+.logo{
+  font-weight:800;font-size:1.12rem;letter-spacing:.5px;
+  color:var(--brand);display:flex;align-items:center;gap:.5rem;
+}
+.logo .dot{
+  width:12px;height:12px;border-radius:50%;
+  background:linear-gradient(135deg,var(--brand-2),var(--accent));
+  box-shadow:0 0 0 4px rgba(47,174,143,.16);
+  flex:0 0 auto;
+}
+.logo span{color:var(--ink);}
+.nav-links{display:flex;gap:.25rem;align-items:center;list-style:none;margin:0;padding:0;}
+.nav-links a{
+  display:block;padding:.45rem .7rem;border-radius:8px;
+  color:var(--ink-soft);font-size:.92rem;transition:.2s;
+}
+.nav-links a:hover,.nav-links a:focus{
+  background:rgba(47,174,143,.12);color:var(--brand);text-decoration:none;
+}
+.nav-toggle{
+  display:none;background:var(--brand);color:#fff;border:0;
+  border-radius:10px;padding:.5rem .8rem;font-size:.95rem;cursor:pointer;
+}
+.nav-toggle:focus-visible{outline:3px solid var(--accent);outline-offset:2px;}
+
+/* Hero */
+.hero{
+  position:relative;color:#fff;overflow:hidden;
+  background:
+    radial-gradient(1100px 460px at 82% -10%, rgba(217,138,43,.35), transparent 60%),
+    linear-gradient(135deg,#123f37 0%,#1f6f5c 55%,#2fae8f 100%);
+}
+.hero-inner{
+  display:grid;grid-template-columns:1.15fr .85fr;gap:2.4rem;
+  align-items:center;padding:clamp(2.4rem,6vw,4.6rem) 0;
+}
+.hero h1{color:#fff;margin-bottom:.5em;}
+.hero p.lead{color:#dff3ec;font-size:1.03rem;max-width:56ch;}
+.tagline{
+  display:inline-block;background:rgba(255,255,255,.14);
+  border:1px solid rgba(255,255,255,.28);
+  padding:.28rem .8rem;border-radius:999px;font-size:.82rem;
+  letter-spacing:.4px;margin-bottom:1rem;
+}
+.hero-cta{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:1.5rem;}
+.btn{
+  display:inline-block;border-radius:10px;padding:.72rem 1.3rem;
+  font-weight:600;font-size:.95rem;transition:.22s;cursor:pointer;border:0;
+}
+.btn-primary{background:var(--accent);color:#231a08;}
+.btn-primary:hover,.btn-primary:focus{background:#eaa24a;color:#1c1405;text-decoration:none;}
+.btn-ghost{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.6);}
+.btn-ghost:hover,.btn-ghost:focus{background:rgba(255,255,255,.14);color:#fff;text-decoration:none;}
+.hero-figure{
+  border-radius:18px;overflow:hidden;box-shadow:0 22px 54px rgba(0,0,0,.32);
+  border:1px solid rgba(255,255,255,.2);
+}
+.hero-figure img{aspect-ratio:4/3;object-fit:cover;width:100%;}
+.hero-figure figcaption{
+  background:rgba(10,38,33,.72);color:#dff3ec;font-size:.8rem;
+  padding:.55rem .9rem;
+}
+
+/* 数据条 */
+.stats{background:#0f342d;color:#dff3ec;}
+.stats .wrap{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;
+  padding:1.5rem 0;text-align:center;
+}
+.stat b{display:block;font-size:clamp(1.3rem,2.6vw,1.8rem);color:#8ee6cd;}
+.stat span{font-size:.83rem;opacity:.85;}
+
+/* 通用 section */
+section{padding:clamp(2.4rem,5.4vw,4.2rem) 0;}
+section:nth-of-type(even){background:#eef7f4;}
+.sec-head{max-width:70ch;margin-bottom:2rem;}
+.sec-head .kicker{
+  color:var(--accent);font-weight:700;font-size:.82rem;letter-spacing:1.5px;
+  text-transform:uppercase;margin-bottom:.35rem;
+}
+.sec-head h2{margin-bottom:.55rem;}
+.sec-head p{color:var(--ink-soft);}
+
+/* 卡片网格 */
+.grid{display:grid;gap:1.4rem;}
+.grid-3{grid-template-columns:repeat(3,1fr);}
+.grid-2{grid-template-columns:repeat(2,1fr);}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.5rem;box-shadow:var(--shadow);transition:transform .22s,box-shadow .22s,border-color .22s;
+}
+.card:hover,.card:focus-within{
+  transform:translateY(-4px);box-shadow:var(--shadow-hover);border-color:rgba(47,174,143,.5);
+}
+.card h3{color:var(--brand);margin-bottom:.4rem;}
+.card p{color:var(--ink-soft);font-size:.95rem;margin-bottom:0;}
+.card .num{
+  display:inline-flex;align-items:center;justify-content:center;
+  width:2rem;height:2rem;border-radius:9px;background:rgba(47,174,143,.14);
+  color:var(--brand);font-weight:800;font-size:.9rem;margin-bottom:.7rem;
+}
+
+/* 图文交替 */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:2.2rem;align-items:center;}
+.split figure{margin:0;border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);}
+.split figure img{aspect-ratio:16/11;object-fit:cover;width:100%;}
+.split figcaption{font-size:.8rem;color:var(--ink-soft);background:#fff;padding:.5rem .8rem;border-top:1px solid var(--line);}
+.split ul{padding-left:1.1rem;color:var(--ink-soft);}
+.split ul li{margin-bottom:.45rem;}
+
+/* 筛选 */
+.filter-bar{
+  display:flex;flex-wrap:wrap;gap:.55rem;align-items:center;margin-bottom:1.6rem;
+}
+.chip{
+  border:1px solid var(--line);background:#fff;color:var(--ink-soft);
+  border-radius:999px;padding:.42rem .95rem;font-size:.87rem;cursor:pointer;transition:.2s;
+}
+.chip:hover{border-color:var(--brand-2);color:var(--brand);}
+.chip[aria-pressed="true"]{background:var(--brand);color:#fff;border-color:var(--brand);}
+.search-field{
+  flex:1 1 220px;min-width:180px;display:flex;gap:.5rem;
+}
+.search-field input{
+  flex:1;padding:.5rem .8rem;border-radius:10px;border:1px solid var(--line);
+  background:#fff;font-size:.9rem;color:var(--ink);font-family:inherit;
+}
+.search-field input:focus{outline:2px solid var(--brand-2);outline-offset:1px;}
+.result-note{font-size:.85rem;color:var(--ink-soft);margin-bottom:1rem;min-height:1.3em;}
+
+/* 指标卡 */
+.ind-card{display:flex;flex-direction:column;gap:.5rem;}
+.ind-card .meta{display:flex;justify-content:space-between;align-items:center;font-size:.78rem;color:var(--ink-soft);}
+.badge{background:rgba(217,138,43,.16);color:#8a5410;border-radius:6px;padding:.1rem .5rem;font-weight:600;}
+.card-actions{display:flex;gap:.6rem;margin-top:.9rem;flex-wrap:wrap;}
+.mini{
+  border:1px solid var(--line);background:#fff;border-radius:999px;
+  padding:.3rem .75rem;font-size:.82rem;color:var(--ink-soft);cursor:pointer;transition:.2s;
+  display:inline-flex;align-items:center;gap:.3rem;
+}
+.mini:hover{border-color:var(--brand-2);color:var(--brand);}
+.mini[aria-pressed="true"]{background:rgba(47,174,143,.14);border-color:var(--brand-2);color:var(--brand);font-weight:600;}
+
+/* FAQ */
+.faq-item{border:1px solid var(--line);border-radius:12px;background:#fff;margin-bottom:.8rem;overflow:hidden;}
+.faq-q{
+  width:100%;text-align:left;background:none;border:0;padding:1rem 1.1rem;
+  font-size:1rem;font-weight:600;color:var(--ink);cursor:pointer;
+  display:flex;justify-content:space-between;align-items:center;gap:1rem;font-family:inherit;
+}
+.faq-q:hover{color:var(--brand);}
+.faq-q .ico{color:var(--brand-2);font-size:1.2rem;transition:transform .25s;flex:0 0 auto;}
+.faq-q[aria-expanded="true"] .ico{transform:rotate(45deg);}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .3s ease;color:var(--ink-soft);font-size:.94rem;}
+.faq-a-inner{padding:0 1.1rem 1rem;}
+
+/* 指标概览表 */
+.tbl{width:100%;border-collapse:collapse;background:#fff;border-radius:12px;overflow:hidden;box-shadow:var(--shadow);font-size:.92rem;}
+.tbl th,.tbl td{padding:.8rem 1rem;text-align:left;border-bottom:1px solid var(--line);}
+.tbl th{background:rgba(31,111,92,.09);color:var(--brand);font-weight:700;}
+.tbl tbody tr:hover{background:rgba(47,174,143,.07);}
+
+/* 评论 */
+.comment-list{list-style:none;margin:0 0 1.2rem;padding:0;display:grid;gap:1rem;}
+.comment-list li{
+  background:#fff;border:1px solid var(--line);border-radius:12px;padding:1rem 1.1rem;
+}
+.comment-list .who{font-size:.83rem;color:var(--ink-soft);margin-bottom:.35rem;}
+.comment-list .who b{color:var(--brand);}
+.comment-hidden{display:none;}
+
+/* 页脚 */
+footer.site{
+  background:#0f342d;color:#cfe7df;padding:2.6rem 0 1.4rem;font-size:.9rem;
+}
+footer.site .foot-grid{
+  display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:2rem;margin-bottom:1.8rem;
+}
+footer.site h4{color:#8ee6cd;font-size:.95rem;margin:0 0 .7rem;}
+footer.site a{color:#cfe7df;}
+footer.site a:hover{color:#8ee6cd;}
+footer.site ul{list-style:none;padding:0;margin:0;display:grid;gap:.4rem;}
+.copyline{border-top:1px solid rgba(255,255,255,.15);padding-top:1rem;font-size:.8rem;opacity:.8;display:flex;justify-content:space-between;flex-wrap:wrap;gap:.6rem;}
+
+/* 回到顶部 */
+#toTop{
+  position:fixed;right:18px;bottom:22px;width:46px;height:46px;border-radius:50%;
+  background:var(--brand);color:#fff;border:0;font-size:1.1rem;cursor:pointer;
+  box-shadow:0 8px 20px rgba(20,60,52,.3);opacity:0;pointer-events:none;transition:.25s;z-index:60;
+}
+#toTop.show{opacity:1;pointer-events:auto;}
+#toTop:hover{background:var(--brand-2);}
+
+/* Toast */
+#toast{
+  position:fixed;left:50%;bottom:34px;transform:translate(-50%,20px);
+  background:var(--ink);color:#fff;padding:.6rem 1.1rem;border-radius:10px;
+  font-size:.88rem;opacity:0;pointer-events:none;transition:.3s;z-index:80;box-shadow:var(--shadow-hover);
+}
+#toast.show{opacity:1;transform:translate(-50%,0);}
+
+/* 移动端 */
+@media (max-width:1024px){
+  .grid-3{grid-template-columns:repeat(2,1fr);}
+  .hero-inner{grid-template-columns:1fr;gap:1.8rem;}
+  .hero-figure{max-width:560px;}
+}
+@media (max-width:768px){
+  .nav-links{
+    display:none;position:absolute;top:100%;left:0;right:0;
+    flex-direction:column;align-items:stretch;background:#fff;
+    border-bottom:1px solid var(--line);padding:.6rem;gap:.2rem;
+    box-shadow:0 12px 24px rgba(20,60,52,.12);
+  }
+  .nav-links.open{display:flex;}
+  .nav-toggle{display:inline-block;}
+  .nav-links a{padding:.7rem .8rem;}
+  .stats .wrap{grid-template-columns:repeat(2,1fr);}
+  .grid-3,.grid-2{grid-template-columns:1fr;}
+  .split{grid-template-columns:1fr;}
+  footer.site .foot-grid{grid-template-columns:1fr;}
+  .tbl{font-size:.85rem;}
+  .tbl th,.tbl td{padding:.6rem .65rem;}
+}
+@media (prefers-reduced-motion:reduce){
+  *{transition:none!important;animation:none!important;}
+  html{scroll-behavior:auto;}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">跳到主要内容</a>
+
+<header class="site">
+  <div class="wrap nav">
+    <a class="logo" href="#top" aria-label="可吃庄肉的筹码穿透率指标首页">
+      <span class="dot" aria-hidden="true"></span>
+      可吃庄肉的筹码穿透率指标
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navLinks">菜单</button>
+    <nav aria-label="主导航">
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#intro">指标概览</a></li>
+        <li><a href="#logic">计算逻辑</a></li>
+        <li><a href="#cases">实战图谱</a></li>
+        <li><a href="#compare">指标对照</a></li>
+        <li><a href="#notes">使用笔记</a></li>
+        <li><a href="#faq">常见问答</a></li>
+        <li><a href="#talk">交流区</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- Hero -->
+  <div class="hero" id="top">
+    <div class="wrap hero-inner">
+      <div>
+        <span class="tagline">筹码结构研究 · 指标实战笔记</span>
+        <h1>可吃庄肉的筹码穿透率指标：看懂筹码穿透率的选股思路</h1>
+        <p class="lead">可吃庄肉的筹码穿透率指标，研究的是筹码在价格区间内的穿行效率与集中程度。它不承诺收益，只把“筹码从哪里来、往哪里去、穿透得多干脆”讲清楚。本页把筹码穿透率指标的计算口径、共振信号、与庄家持仓节奏的对应关系，整理成一套可以反复回看的方法。</p>
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="#logic">查看计算逻辑</a>
+          <a class="btn btn-ghost" href="#cases">进入实战图谱</a>
+        </div>
+      </div>
+      <figure class="hero-figure">
+        <img src="https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?auto=format&fit=crop&w=900&q=70" alt="筹码分布图与穿透率指标曲线叠加的分析界面" loading="eager" width="900" height="675">
+        <figcaption>筹码穿透率指标的核心，是筹码密度变化与价格穿越速度的同步观察</figcaption>
+      </figure>
+    </div>
+  </div>
+
+  <div class="stats" aria-label="指标相关数据概览">
+    <div class="wrap">
+      <div class="stat"><b>3 层</b><span>穿透率分级口径</span></div>
+      <div class="stat"><b>5 类</b><span>常见筹码形态</span></div>
+      <div class="stat"><b>2 倍</b><span>量能确认阈值</span></div>
+      <div class="stat"><b>12 项</b><span>共振观察清单</span></div>
+    </div>
+  </div>
+
+  <!-- 指标概览 -->
+  <section id="intro">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="kicker">Overview</div>
+        <h2>可吃庄肉的筹码穿透率指标到底是什么</h2>
+        <p>简单说，筹码穿透率指标衡量的是价格在单位时间内穿透了多少筹码密集区。穿透越干脆、伴随的量能越健康，说明筹码交换越彻底；穿透迟滞、反复拉锯，则说明上方存在尚未消化完的套牢筹码。把这一层观察落到“可吃庄肉”的语境里，重点就在于判断筹码是否已经充分换手到相对稳定的持仓成本区间。</p>
+      </div>
+      <div class="grid grid-3">
+        <div class="card">
+          <div class="num">01</div>
+          <h3>穿透速度</h3>
+          <p>穿透速度看的是价格穿越筹码峰时的效率。同一段涨幅，穿越得更快意味着阻力筹码更薄，筹码穿透率指标数值抬升会更利落。</p>
+        </div>
+        <div class="card">
+          <div class="num">02</div>
+          <h3>穿透深度</h3>
+          <p>穿透深度记录价格进入了筹码分布的哪一层。穿透率指标在深度区间出现拐点，往往对应筹码由分散转为集中的过渡期。</p>
+        </div>
+        <div class="card">
+          <div class="num">03</div>
+          <h3>穿透密度</h3>
+          <p>穿透密度统计同一价格带内的筹码堆积量。筹码穿透率指标与密度反向背离时，需要警惕假突破式的短促穿透。</p>
+        </div>
+        <div class="card">
+          <div class="num">04</div>
+          <h3>换手质量</h3>
+          <p>换手质量区分主动换手与被动换手。筹码穿透率指标只有在主动换手占优时，才具备更好的持续性参考价值。</p>
+        </div>
+        <div class="card">
+          <div class="num">05</div>
+          <h3>筹码重心</h3>
+          <p>筹码重心的上移速度，是筹码穿透率指标的重要辅助线。重心稳步上移，穿透率的抬升才更可信。</p>
+        </div>
+        <div class="card">
+          <div class="num">06</div>
+          <h3>回踩韧性</h3>
+          <p>回踩韧性指穿透后回落到筹码峰附近时的承接力度。韧性足，说明筹码穿透率指标的突破含义更扎实。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 计算逻辑 -->
+  <section id="logic">
+    <div class="wrap split">
+      <div>
+        <div class="kicker">Logic</div>
+        <h2>筹码穿透率指标的计算逻辑拆解</h2>
+        <p>筹码穿透率指标通常由三条主线合成：价格穿越幅度、区间换手累积、筹码密度衰减。把三者放进同一时间窗口，就能得到一条带有方向感的穿透率曲线。它不是单一公式的照搬，而是对筹码迁移过程的一种统计描述。</p>
+        <ul>
+          <li><strong>穿越幅度：</strong>以近端筹码峰的上下沿为参照，记录价格跨越的百分比进度。</li>
+          <li><strong>换手累积：</strong>在穿越区间内累加有效换手，过滤掉对倒与异常放量。</li>
+          <li><strong>密度衰减：</strong>观察原筹码峰的堆积量下降速度，衰减越快，穿透越彻底。</li>
+          <li><strong>重心位移：</strong>筹码重心同步上移，说明穿透是趋势性的，而非脉冲式的。</li>
+          <li><strong>曲率变化：</strong>穿透率曲线的拐点，往往先于价格形态给出筹码松动或收紧的暗示。</li>
+        </ul>
+        <p>在使用时，可吃庄肉的筹码穿透率指标更适合作为“结构判断工具”，与量价、板块强弱一起交叉验证，而不是单独作为买卖依据。</p>
+      </div>
+      <figure>
+        <img src="https://images.unsplash.com/photo-1642790106117-e829e14a795f?auto=format&fit=crop&w=900&q=70" alt="多屏显示筹码穿透率指标曲线与换手率数据的分析场景" loading="lazy" width="900" height="618">
+        <figcaption>穿透率曲线与换手数据的叠加观察，是理解筹码穿透率指标的基础动作</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- 实战图谱 -->
+  <section id="cases">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="kicker">Practice</div>
+        <h2>筹码穿透率指标的实战图谱</h2>
+        <p>下面按不同筹码形态整理了若干观察场景，可点击标签筛选，也可用关键词检索。每一则都围绕筹码穿透率指标展开，方便对照自己的复盘记录。</p>
+      </div>
+
+      <div class="filter-bar" role="group" aria-label="实战场景筛选">
+        <button class="chip" data-tag="全部" aria-pressed="true">全部</button>
+        <button class="chip" data-tag="单峰密集" aria-pressed="false">单峰密集</button>
+        <button class="chip" data-tag="双峰对峙" aria-pressed="false">双峰对峙</button>
+        <button class="chip" data-tag="低位吸筹" aria-pressed="false">低位吸筹</button>
+        <button class="chip" data-tag="高位发散" aria-pressed="false">高位发散</button>
+        <div class="search-field">
+          <input type="search" id="caseSearch" placeholder="检索场景，如 单峰、低位、穿透" aria-label="检索实战场景">
+        </div>
+      </div>
+      <p class="result-note" id="resultNote" role="status" aria-live="polite"></p>
+
+      <div class="grid grid-3" id="caseGrid">
+        <div class="card ind-card" data-tag="单峰密集" data-text="单峰密集 低位 穿透率曲线 拐点 重心上移">
+          <div class="meta"><span class="badge">单峰密集</span><span>示例复盘</span></div>
+          <h3>单峰密集区的匀速穿透</h3>
+          <p>筹码在窄价格带形成单峰后，穿透率曲线呈匀速抬升，配合温和放量，说明穿透过程没有遭遇集中抛压，筹码穿透率指标的信号相对干净。</p>
+          <div class="card-actions">
+            <button class="mini like" aria-pressed="false">♡ 收藏 <span class="cnt">0</span></button>
+            <button class="mini copy" data-copy="单峰密集区的匀速穿透：筹码穿透率指标在窄峰区间匀速抬升">复制要点</button>
+          </div>
+        </div>
+
+        <div class="card ind-card" data-tag="双峰对峙" data-text="双峰对峙 中间真空 穿透加速 筹码穿透率指标">
+          <div class="meta"><span class="badge">双峰对峙</span><span>示例复盘</span></div>
+          <h3>双峰之间的真空带穿透</h3>
+          <p>两个筹码峰之间常存在一段真空带，价格进入真空带时穿透率会明显加速。此时要区分是真空带来的虚快，还是真实换手推动的穿透。</p>
+          <div class="card-actions">
+            <button class="mini like" aria-pressed="false">♡ 收藏 <span class="cnt">0</span></button>
+            <button class="mini copy" data-copy="双峰之间的真空带穿透：需分辨真空虚快与真实换手">复制要点</button>
+          </div>
+        </div>
+
+        <div class="card ind-card" data-tag="低位吸筹" data-text="低位吸筹 穿透率缓慢抬升 重心上移 换手质量">
+          <div class="meta"><span class="badge">低位吸筹</span><span>示例复盘</span></div>
+          <h3>低位区间的缓慢穿透</h3>
+          <p>低位吸筹阶段的穿透率往往抬升缓慢，但筹码重心逐级上移。筹码穿透率指标此时更像一条斜向上的慢线，耐心观察比追逐数值更重要。</p>
+          <div class="card-actions">
+            <button class="mini like" aria-pressed="false">♡ 收藏 <span class="cnt">0</span></button>
+            <button class="mini copy" data-copy="低位区间的缓慢穿透：重心上移比数值抬升更重要">复制要点</button>
+          </div>
+        </div>
+
+        <div class="card ind-card" data-tag="高位发散" data-text="高位发散 筹码松动 穿透迟滞 假突破">
+          <div class="meta"><span class="badge">高位发散</span><span>示例复盘</span></div>
+          <h3>高位发散后的穿透迟滞</h3>
+          <p>高位筹码开始发散时，穿透率常出现迟滞甚至回落。若价格仍在抬升而穿透率指标不跟随，需要留意筹码松动与假突破的可能。</p>
+          <div class="card-actions">
+            <button class="mini like" aria-pressed="false">♡ 收藏 <span class="cnt">0</span></button>
+            <button class="mini copy" data-copy="高位发散后的穿透迟滞：警惕价格与指标背离">复制要点</button>
+          </div>
+        </div>
+
+        <div class="card ind-card" data-tag="单峰密集" data-text="回踩 承接力度 筹码峰 穿透率 韧性">
+          <div class="meta"><span class="badge">单峰密集</span><span>示例复盘</span></div>
+          <h3>穿透后的回踩承接</h3>
+          <p>穿透完成后回踩原筹码峰，若承接有力、穿透率不破前低，说明筹码交换较为充分。回踩韧性是筹码穿透率指标落地到实战的关键验证。</p>
+          <div class="card-actions">
+            <button class="mini like" aria-pressed="false">♡ 收藏 <span class="cnt">0</span></button>
+            <button class="mini copy" data-copy="穿透后的回踩承接：回踩韧性是关键验证">复制要点</button>
+          </div>
+        </div>
+
+        <div class="card ind-card" data-tag="低位吸筹" data-text="量能确认 两倍阈值 主动换手 筹码穿透率指标">
+          <div class="meta"><span class="badge">低位吸筹</span><span>示例复盘</span></div>
+          <h3>量能与穿透率的共振</h3>
+          <p>当穿透率抬升伴随温和放量，且主动换手占优，共振质量更好。可把量能放大到一段时间的约两倍作为粗筛，再回到筹码穿透率指标做二次确认。</p>
+          <div class="card-actions">
+            <button class="mini like" aria-pressed="false">♡ 收藏 <span class="cnt">0</span></button>
+            <button class="mini copy" data-copy="量能与穿透率的共振：两倍量能粗筛加指标二次确认">复制要点</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 指标对照 -->
+  <section id="compare">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="kicker">Compare</div>
+        <h2>筹码穿透率指标与常用指标的对照</h2>
+        <p>不同指标关注的角度不同，把筹码穿透率指标放进对照表，更容易理解它该在什么位置发挥作用。</p>
+      </div>
+      <div style="overflow-x:auto">
+        <table class="tbl">
+          <thead>
+            <tr><th>指标</th><th>观察对象</th><th>优势</th><th>局限</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>筹码穿透率指标</td><td>筹码密度与穿越效率</td><td>能刻画阻力筹码的消化程度</td><td>对数据口径较敏感，需结合量价</td></tr>
+            <tr><td>筹码集中度</td><td>持仓成本的分散与集中</td><td>识别筹码沉淀阶段</td><td>滞后于价格变化</td></tr>
+            <tr><td>换手率</td><td>成交活跃度</td><td>直观、更新快</td><td>难区分主动与被动换手</td></tr>
+            <tr><td>量价背离</td><td>价格与量能的配合</td><td>提示趋势衰减</td><td>易受短期波动干扰</td></tr>
+            <tr><td>筹码重心</td><td>平均持仓成本位移</td><td>判断趋势方向</td><td>对突发放量反应较钝</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p style="margin-top:1.2rem;color:var(--ink-soft)">阅读对照表时可以记住一条原则：筹码穿透率指标负责回答“穿得干不干净”，筹码集中度回答“攒得厚不厚”，换手率回答“动得勤不勤”。三者各司其职，交叉使用比单点依赖更稳妥。</p>
+    </div>
+  </section>
+
+  <!-- 使用笔记 -->
+  <section id="notes">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="kicker">Notes</div>
+        <h2>把筹码穿透率指标用顺手的几点笔记</h2>
+        <p>这些笔记来自长期的复盘习惯整理，围绕可吃庄肉的筹码穿透率指标展开，重点是养成可重复的观察流程。</p>
+      </div>
+      <div class="grid grid-3">
+        <div class="card">
+          <h3>先定窗口再读数</h3>
+          <p>不同时间窗口下的筹码穿透率指标含义不同。短窗口看短促穿透，长窗口看筹码迁移，先确定窗口，再谈数值高低，避免把两套口径混着比。</p>
+        </div>
+        <div class="card">
+          <h3>曲线形态优先</h3>
+          <p>数值只是结果，曲线形态才是过程。上扬、走平、拐头三种形态对应筹码的不同状态，优先看形态变化，再回到数值做辅助确认。</p>
+        </div>
+        <div class="card">
+          <h3>与量能同看</h3>
+          <p>单独看穿透率容易误判。量能温和放大时穿透率抬升更可信，无量穿越往往只是真空带的短暂通过，持续性存疑。</p>
+        </div>
+        <div class="card">
+          <h3>避开极端情绪段</h3>
+          <p>极端情绪段里，筹码穿透率指标容易被放大。此时不妨把观察周期拉长一些，等筹码结构重新稳定后再解读信号。</p>
+        </div>
+        <div class="card">
+          <h3>记录回踩表现</h3>
+          <p>每次穿透后的回踩承接都值得记录。长期积累下来，会形成属于自己的筹码穿透率指标经验样本库，比临时判断更可靠。</p>
+        </div>
+        <div class="card">
+          <h3>保留复核习惯</h3>
+          <p>任何一次指标给出较明显信号时，都用另两个指标做交叉复核。筹码穿透率指标的价值，在于减少误判，而不是代替思考。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="kicker">FAQ</div>
+        <h2>关于筹码穿透率指标的常见问答</h2>
+        <p>点击问题展开答案，快速回到你关心的部分。</p>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">
+          筹码穿透率指标适合短线还是中长线观察？<span class="ico" aria-hidden="true">+</span>
+        </button>
+        <div class="faq-a"><div class="faq-a-inner">两种都可以，但观察口径不同。短窗口更适合看短促穿透与真空带通过，长窗口更适合看筹码重心迁移与结构变化。关键不是短线还是中长线，而是先把窗口固定下来，再与自己的持仓周期匹配。</div></div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">
+          穿透率抬升就一定意味着阻力消失了吗？<span class="ico" aria-hidden="true">+</span>
+        </button>
+        <div class="faq-a"><div class="faq-a-inner">不一定。真空带也会带来穿透率抬升，但没有真实换手，穿透的含义会打折扣。建议同时看筹码密度衰减与量能配合，避免把真空所致的高速通过当成阻力彻底消失。</div></div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">
+          为什么价格在涨而筹码穿透率指标不跟随？<span class="ico" aria-hidden="true">+</span>
+        </button>
+        <div class="faq-a"><div class="faq-a-inner">这类背离常与筹码松动有关。价格抬升但穿透效率下降，说明上方阻力筹码消化不畅，或者换手并不充分。此时更适合把它当成提醒信号，做进一步结构确认，而不是立刻下结论。</div></div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">
+          筹码穿透率指标需要和其他指标一起用吗？<span class="ico" aria-hidden="true">+</span>
+        </button>
+        <div class="faq-a"><div class="faq-a-inner">建议搭配使用。穿透率回答穿透效率，集中度回答筹码厚度，换手率回答交易活跃度，量价回答趋势健康度。交叉验证能让解读更稳，也更符合长期复盘的习惯。</div></div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">
+          不同数据口径下穿透率差异较大，怎么办？<span class="ico" aria-hidden="true">+</span>
+        </button>
+        <div class="faq-a"><div class="faq-a-inner">先统一口径再做比较。同一根曲线在两种口径下的绝对值可能不同，但形态拐点往往相似。与其纠结数值高低，不如观察变化方向与拐点位置，保持一段时间内的口径一致性更实用。</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 交流区 -->
+  <section id="talk">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="kicker">Community</div>
+        <h2>交流区：大家的筹码穿透率观察片段</h2>
+        <p>这里收集了一些围绕筹码穿透率指标的观察记录，欢迎展开阅读，也欢迎补充自己的复盘心得。</p>
+      </div>
+      <ul class="comment-list" id="commentList">
+        <li>
+          <div class="who"><b>@穿云笔记</b> · 整理于 12 月初</div>
+          <p>最近在复盘单峰密集后的匀速穿透，发现穿透率曲线在回踩时能保持不破前低，承接感比较清晰。筹码穿透率指标用来判断结构，比用来猜涨跌更顺。</p>
+        </li>
+        <li>
+          <div class="who"><b>@筹码小站</b> · 整理于 11 月末</div>
+          <p>双峰对峙的真空带很容易让人误判。我的做法是先看真空带宽度，再看穿透率抬升时量能是否跟上，两步都满足才认为穿透有效。</p>
+        </li>
+        <li class="comment-hidden" id="moreComments">
+          <div class="who"><b>@复盘老周</b> · 整理于 11 月中</div>
+          <p>高位发散阶段，价格新高兴而筹码穿透率指标走平，是我最常提醒自己放慢节奏的时候。背离不是结论，但值得多做一次检查。</p>
+        </li>
+        <li class="comment-hidden">
+          <div class="who"><b>@慢线观察</b> · 整理于 11 月初</div>
+          <p>低位吸筹阶段的穿透率变化很温和，反而更适合拉长周期看。快餐式的短窗口读数，常把慢过程中的正常波动误读成信号。</p>
+        </li>
+      </ul>
+      <div class="card-actions" style="margin-top:0">
+        <button class="mini" id="expandComments">展开更多观察</button>
+        <button class="mini copy" data-copy="可吃庄肉的筹码穿透率指标：结构判断工具，量价交叉验证">复制本页链接要点</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 投稿入口 -->
+  <section aria-labelledby="contribTitle">
+    <div class="wrap split">
+      <div>
+        <div class="kicker">Contribute</div>
+        <h2 id="contribTitle">把你的筹码穿透率观察写下来</h2>
+        <p>好的复盘往往来自日常记录。如果你有关于筹码穿透率指标的观察片段、曲线截图说明或结构判断心得，可以留下联系方式，我们会定期整理成共读笔记。</p>
+        <p style="color:var(--ink-soft)">提示：交流内容仅做结构观察与经验整理，用于建立自己的复盘体系，不构成任何操作建议。</p>
+        <button class="btn btn-primary" id="openContrib" style="margin-top:.6rem">进入投稿入口</button>
+      </div>
+      <figure>
+        <img src="https://images.unsplash.com/photo-1526628953301-3e589a6a8b74?auto=format&fit=crop&w=900&q=70" alt="桌面上整理筹码穿透率指标复盘笔记与图表资料" loading="lazy" width="900" height="618">
+        <figcaption>复盘笔记与曲线截图，是理解筹码穿透率指标最实在的素材</figcaption>
+      </figure>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap foot-grid">
+    <div>
+      <h4>可吃庄肉的筹码穿透率指标</h4>
+      <p>本页围绕筹码穿透率指标的计算逻辑、实战场景与使用笔记做系统整理，帮助建立可重复的筹码结构观察方法。内容仅作研究交流，不构成操作建议。</p>
+    </div>
+    <div>
+      <h4>页面导航</h4>
+      <ul>
+        <li><a href="#intro">指标概览</a></li>
+        <li><a href="#logic">计算逻辑</a></li>
+        <li><a href="#cases">实战图谱</a></li>
+        <li><a href="#compare">指标对照</a></li>
+        <li><a href="#faq">常见问答</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>主题延伸</h4>
+      <ul>
+        <li>筹码穿透率的窗口选择</li>
+        <li>单峰密集与双峰对峙</li>
+        <li>低位吸筹与高位发散</li>
+        <li>量能与穿透率共振</li>
+      </ul>
+    </div>
+  </div>
+  <div class="wrap copyline">
+    <span>© 2026 可吃庄肉的筹码穿透率指标 · 筹码结构研究整理</span>
+    <span>本页内容为观察方法整理，不构成任何投资建议</span>
+  </div>
+</footer>
+
+<button id="toTop" aria-label="回到顶部">↑</button>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* 移动端导航折叠 */
+  var toggle = document.getElementById('navToggle');
+  var links = document.getElementById('navLinks');
+  toggle.addEventListener('click', function(){
+    var open = links.classList.toggle('open');
+    toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    toggle.textContent = open ? '收起' : '菜单';
+  });
+  links.addEventListener('click', function(e){
+    if(e.target.tagName === 'A'){
+      links.classList.remove('open');
+      toggle.setAttribute('aria-expanded','false');
+      toggle.textContent = '菜单';
+    }
+  });
+
+  /* Toast */
+  var toast = document.getElementById('toast');
+  var toastTimer;
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 2200);
+  }
+
+  /* 标签筛选 + 搜索 */
+  var chips = Array.prototype.slice.call(document.querySelectorAll('.chip'));
+  var cards = Array.prototype.slice.call(document.querySelectorAll('#caseGrid .ind-card'));
+  var search = document.getElementById('caseSearch');
+  var note = document.getElementById('resultNote');
+  var currentTag = '全部';
+
+  function applyFilter(){
+    var kw = (search.value || '').trim().toLowerCase();
+    var shown = 0;
+    cards.forEach(function(card){
+      var tag = card.getAttribute('data-tag');
+      var text = (card.getAttribute('data-text') || '').toLowerCase();
+      var tagOk = currentTag === '全部' || tag === currentTag;
+      var kwOk = kw === '' || text.indexOf(kw) !== -1;
+      var ok = tagOk && kwOk;
+      card.style.display = ok ? '' : 'none';
+      if(ok) shown++;
+    });
+    note.textContent = '当前显示 ' + shown + ' 条场景' + (kw ? '（关键词：' + search.value.trim() + '）' : '');
+    if(shown === 0){
+      note.textContent = '没有匹配的场景，试试“单峰”“低位”“穿透”等关键词';
+    }
+  }
+
+  chips.forEach(function(chip){
+    chip.addEventListener('click', function(){
+      chips.forEach(function(c){ c.setAttribute('aria-pressed','false'); });
+      chip.setAttribute('aria-pressed','true');
+      currentTag = chip.getAttribute('data-tag');
+      applyFilter();
+    });
+  });
+  search.addEventListener('input', applyFilter);
+  applyFilter();
+
+  /* 收藏切换 + 计数 */
+  Array.prototype.forEach.call(document.querySelectorAll('.mini.like'), function(btn){
+    btn.addEventListener('click', function(){
+      var pressed = btn.getAttribute('aria-pressed') === 'true';
+      var cntEl = btn.querySelector('.cnt');
+      var n = parseInt(cntEl.textContent, 10) || 0;
+      if(pressed){
+        btn.setAttribute('aria-pressed','false');
+        btn.firstChild.nodeValue = '♡ 收藏 ';
+        cntEl.textContent = Math.max(0, n - 1);
+      }else{
+        btn.setAttribute('aria-pressed','true');
+        btn.firstChild.nodeValue = '♥ 已收藏 ';
+        cntEl.textContent = n + 1;
+        showToast('已加入收藏，可在复盘时回看');
+      }
+    });
+  });
+
+  /* 复制要点 */
+  Array.prototype.forEach.call(document.querySelectorAll('.mini.copy'), function(btn){
+    btn.addEventListener('click', function(){
+      var text = btn.getAttribute('data-copy') || btn.textContent;
+      function done(){ showToast('已复制：' + text.slice(0, 18) + '…'); }
+      function fallback(){
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.left = '-9999px';
+        document.body.appendChild(ta);
+        ta.select();
+        try{ document.execCommand('copy'); done(); }
+        catch(e){ showToast('复制失败，请手动选择文本'); }
+        document.body.removeChild(ta);
+      }
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(text).then(done).catch(fallback);
+      }else{
+        fallback();
+      }
+    });
+  });
+
+  /* FAQ 折叠 */
+  Array.prototype.forEach.call(document.querySelectorAll('.faq-q'), function(q){
+    q.addEventListener('click', function(){
+      var expanded = q.getAttribute('aria-expanded') === 'true';
+      var panel = q.nextElementSibling;
+      if(expanded){
+        q.setAttribute('aria-expanded','false');
+        panel.style.maxHeight = '0px';
+      }else{
+        q.setAttribute('aria-expanded','true');
+        panel.style.maxHeight = panel.scrollHeight + 'px';
+      }
+    });
+  });
+
+  /* 展开更多评论 */
+  var expandBtn = document.getElementById('expandComments');
+  expandBtn.addEventListener('click', function(){
+    var more = document.querySelectorAll('#moreComments, #commentList .comment-hidden');
+    Array.prototype.forEach.call(more, function(el){ el.classList.remove('comment-hidden'); });
+    expandBtn.disabled = true;
+    expandBtn.textContent = '已展开全部观察';
+    expandBtn.style.opacity = .6;
+    expandBtn.style.cursor = 'default';
+    showToast('已展开更多观察记录');
+  });
+
+  /* 投稿弹窗 */
+  var contribBtn = document.getElementById('openContrib');
+  contribBtn.addEventListener('click', function(){
+    var msg = window.prompt('请留下你的投稿主题（如：单峰密集后的穿透复盘），我们会整理为共读笔记：');
+    if(msg && msg.trim()){
+      showToast('已收到投稿主题：' + msg.trim().slice(0, 14) + '，感谢分享');
+    }else if(msg !== null){
+      showToast('投稿主题为空，可稍后再试');
+    }
+  });
+
+  /* 回到顶部 */
+  var toTop = document.getElementById('toTop');
+  window.addEventListener('scroll', function(){
+    if(window.scrollY > 480){ toTop.classList.add('show'); }
+    else{ toTop.classList.remove('show'); }
+  }, {passive:true});
+  toTop.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+    document.body.focus && document.body.focus();
+  });
+})();
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "name": "可吃庄肉的筹码穿透率指标",
+      "url": "https://example.com/",
+      "description": "围绕筹码穿透率指标的计算逻辑、实战场景与使用笔记做系统整理。",
+      "inLanguage": "zh-CN"
+    },
+    {
+      "@type": "Brand",
+      "name": "可吃庄肉的筹码穿透率指标",
+      "slogan": "看懂筹码穿透率，建立可重复的复盘方法",
+      "description": "研究筹码穿透率指标与筹码结构变化的观察方法，涵盖穿透速度、穿透深度、穿透密度与回踩韧性等维度。"
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "筹码穿透率指标适合短线还是中长线观察？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "两种都可以，但观察口径不同。短窗口看短促穿透与真空带通过，长窗口看筹码重心迁移与结构变化，先把窗口固定下来再与持仓周期匹配。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "穿透率抬升就一定意味着阻力消失了吗？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "不一定。真空带也会带来穿透率抬升，但没有真实换手，需要同时看筹码密度衰减与量能配合。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "为什么价格在涨而筹码穿透率指标不跟随？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "这类背离常与筹码松动有关，价格抬升而穿透效率下降，说明上方阻力筹码消化不畅，适合作为提醒信号做进一步结构确认。"
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</body>
+</html>
