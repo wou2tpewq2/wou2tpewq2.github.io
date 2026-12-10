@@ -1,0 +1,868 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>黄豆短剧_精品竖屏微短剧平台_在线看短剧新选择</title>
+<meta name="description" content="黄豆短剧是专注精品竖屏微短剧的内容平台，汇聚都市情感、悬疑逆袭、古装甜宠等多元题材，每日更新，随时随地畅看短剧。">
+<meta name="keywords" content="黄豆短剧,竖屏短剧,微短剧,在线短剧,精品短剧">
+<meta name="theme-color" content="#f0b429">
+<link rel="canonical" href="https://www.huangdouduanju.com/">
+<style>
+:root{
+  --brand:#f0b429;
+  --brand-deep:#c98a08;
+  --ink:#1f2430;
+  --ink-soft:#4a5262;
+  --line:#e6e2d8;
+  --paper:#fbfaf6;
+  --card:#ffffff;
+  --accent:#2f6f6b;
+  --accent-soft:#e3f0ee;
+  --shadow:0 10px 30px rgba(31,36,48,.08);
+  --radius:16px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;
+  background:var(--paper);
+  color:var(--ink);
+  line-height:1.75;
+  font-size:16px;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit;text-decoration:none}
+ul{list-style:none}
+.wrap{width:92%;max-width:1160px;margin:0 auto}
+.section{padding:64px 0}
+.section-head{max-width:760px;margin-bottom:34px}
+.eyebrow{
+  display:inline-block;font-size:.78rem;letter-spacing:.18em;
+  color:var(--brand-deep);font-weight:700;margin-bottom:10px;
+}
+h1,h2,h3{line-height:1.35;font-weight:800}
+h2{font-size:clamp(1.4rem,2.6vw,2rem);margin-bottom:12px}
+h3{font-size:1.08rem;margin-bottom:8px}
+p{color:var(--ink-soft)}
+.lead{font-size:1.02rem}
+
+/* ---------- 顶栏 ---------- */
+.topbar{background:var(--ink);color:#e8e5dd;font-size:.82rem}
+.topbar .wrap{display:flex;justify-content:space-between;gap:12px;padding:8px 0;flex-wrap:wrap}
+header.site{
+  position:sticky;top:0;z-index:50;background:rgba(251,250,246,.94);
+  backdrop-filter:blur(10px);border-bottom:1px solid var(--line);
+}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 0}
+.logo{display:flex;align-items:center;gap:10px;font-weight:900;font-size:1.22rem;letter-spacing:.02em}
+.logo .bean{
+  width:34px;height:34px;border-radius:50%;
+  background:radial-gradient(circle at 32% 30%,#ffe9a8,var(--brand) 62%,var(--brand-deep));
+  box-shadow:inset -3px -3px 0 rgba(0,0,0,.06);
+  display:grid;place-items:center;color:#4a3400;font-size:.82rem;font-weight:900;
+}
+.nav-links{display:flex;gap:22px;font-size:.94rem;font-weight:600}
+.nav-links a{padding:6px 2px;border-bottom:2px solid transparent;transition:.2s}
+.nav-links a:hover,.nav-links a:focus-visible{color:var(--brand-deep);border-bottom-color:var(--brand)}
+.nav-tools{display:flex;align-items:center;gap:10px}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  padding:10px 18px;border-radius:999px;border:1px solid transparent;
+  font-size:.92rem;font-weight:700;cursor:pointer;transition:.2s;font-family:inherit;
+}
+.btn-primary{background:var(--brand);color:#3a2a00}
+.btn-primary:hover,.btn-primary:focus-visible{background:var(--brand-deep);color:#fff;transform:translateY(-1px)}
+.btn-ghost{background:transparent;border-color:var(--line);color:var(--ink)}
+.btn-ghost:hover,.btn-ghost:focus-visible{border-color:var(--brand);color:var(--brand-deep)}
+.burger{
+  display:none;width:42px;height:42px;border-radius:12px;border:1px solid var(--line);
+  background:#fff;cursor:pointer;position:relative
+}
+.burger span{position:absolute;left:11px;width:18px;height:2px;background:var(--ink);border-radius:2px;transition:.25s}
+.burger span:nth-child(1){top:14px}
+.burger span:nth-child(2){top:20px}
+.burger span:nth-child(3){top:26px}
+.burger[aria-expanded="true"] span:nth-child(1){top:20px;transform:rotate(45deg)}
+.burger[aria-expanded="true"] span:nth-child(2){opacity:0}
+.burger[aria-expanded="true"] span:nth-child(3){top:20px;transform:rotate(-45deg)}
+.mobile-menu{display:none;border-top:1px solid var(--line);background:#fff}
+.mobile-menu.open{display:block}
+.mobile-menu a{display:block;padding:13px 4%;border-bottom:1px solid var(--line);font-weight:600}
+.mobile-menu a:last-child{border-bottom:none}
+
+/* ---------- Hero ---------- */
+.hero{
+  position:relative;overflow:hidden;
+  background:
+    radial-gradient(900px 400px at 88% -10%,rgba(240,180,41,.28),transparent 62%),
+    radial-gradient(700px 420px at 4% 110%,rgba(47,111,107,.18),transparent 60%),
+    linear-gradient(180deg,#fdfbf4,#f3efe4);
+  border-bottom:1px solid var(--line);
+}
+.hero-grid{display:grid;grid-template-columns:1.08fr .92fr;gap:44px;align-items:center;padding:66px 0 72px}
+.hero h1{font-size:clamp(1.9rem,4.2vw,3rem);letter-spacing:-.01em;margin-bottom:18px}
+.hero h1 em{font-style:normal;color:var(--brand-deep);position:relative;white-space:nowrap}
+.hero h1 em::after{
+  content:"";position:absolute;left:0;right:0;bottom:2px;height:9px;
+  background:rgba(240,180,41,.35);z-index:-1;border-radius:4px;
+}
+.hero p{font-size:1.05rem;max-width:560px;margin-bottom:26px}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:30px}
+.hero-stats{display:flex;gap:28px;flex-wrap:wrap}
+.hero-stats div strong{display:block;font-size:1.5rem;color:var(--ink);line-height:1.2}
+.hero-stats div span{font-size:.84rem;color:#7b8290}
+.phone{
+  position:relative;width:min(300px,82%);margin:0 auto;aspect-ratio:9/17.5;
+  border-radius:32px;background:#1b1f28;padding:12px;box-shadow:0 26px 60px rgba(31,36,48,.28);
+}
+.phone::before{
+  content:"";position:absolute;top:12px;left:50%;transform:translateX(-50%);
+  width:64px;height:6px;border-radius:6px;background:#3a4050;z-index:2
+}
+.phone img{width:100%;height:100%;object-fit:cover;border-radius:22px}
+.phone .badge{
+  position:absolute;left:-14px;bottom:52px;background:#fff;border-radius:14px;
+  padding:10px 14px;box-shadow:var(--shadow);font-size:.82rem;font-weight:800;color:var(--accent)
+}
+.phone .badge b{display:block;color:var(--brand-deep)}
+
+/* ---------- 通用卡片 ---------- */
+.grid{display:grid;gap:22px}
+.g3{grid-template-columns:repeat(3,1fr)}
+.g4{grid-template-columns:repeat(4,1fr)}
+.g2{grid-template-columns:repeat(2,1fr)}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  overflow:hidden;transition:transform .25s,box-shadow .25s,border-color .25s;
+}
+.card:hover{transform:translateY(-5px);box-shadow:var(--shadow);border-color:#e2d5b0}
+.card .thumb{aspect-ratio:16/10;overflow:hidden;background:#eee}
+.card .thumb img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.card:hover .thumb img{transform:scale(1.05)}
+.card .body{padding:18px 18px 20px}
+.tag{
+  display:inline-block;font-size:.74rem;font-weight:700;padding:3px 10px;border-radius:999px;
+  background:var(--accent-soft);color:var(--accent);margin-bottom:9px
+}
+.tag.hot{background:#fdeccb;color:#8a5a00}
+
+/* ---------- 筛选 ---------- */
+.filters{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:26px}
+.chip{
+  border:1px solid var(--line);background:#fff;color:var(--ink-soft);
+  padding:8px 16px;border-radius:999px;font-size:.88rem;font-weight:600;cursor:pointer;
+  transition:.2s;font-family:inherit
+}
+.chip:hover{border-color:var(--brand);color:var(--brand-deep)}
+.chip.active{background:var(--ink);border-color:var(--ink);color:#fff}
+.empty{
+  display:none;padding:26px;border:1px dashed var(--line);border-radius:var(--radius);
+  text-align:center;color:#8a8f9c;background:#fff
+}
+.empty.show{display:block}
+
+/* ---------- 榜单 ---------- */
+.rank-list{display:grid;gap:14px}
+.rank-item{
+  display:grid;grid-template-columns:56px 1fr auto;gap:16px;align-items:center;
+  background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 18px;transition:.2s
+}
+.rank-item:hover{border-color:var(--brand);box-shadow:var(--shadow)}
+.rank-no{font-weight:900;font-size:1.3rem;color:var(--brand-deep);text-align:center}
+.rank-item:nth-child(n+4) .rank-no{color:#a8adb8;font-size:1.05rem}
+.rank-item p{font-size:.86rem}
+.rank-meta{font-size:.8rem;color:#8a8f9c;white-space:nowrap}
+.rank-item .like{
+  border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 12px;
+  font-size:.8rem;cursor:pointer;font-family:inherit;color:var(--ink-soft);transition:.2s
+}
+.rank-item .like:hover{border-color:var(--brand);color:var(--brand-deep)}
+.rank-item .like.on{background:#fff3d6;border-color:var(--brand);color:var(--brand-deep);font-weight:800}
+
+/* ---------- 关于 ---------- */
+.about{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:center}
+.about-img img{border-radius:var(--radius);box-shadow:var(--shadow)}
+.about-list{margin-top:18px;display:grid;gap:12px}
+.about-list li{display:flex;gap:12px;align-items:flex-start;color:var(--ink-soft);font-size:.95rem}
+.about-list li::before{
+  content:"";flex:0 0 auto;width:10px;height:10px;margin-top:9px;border-radius:50%;
+  background:var(--brand);box-shadow:0 0 0 4px rgba(240,180,41,.2)
+}
+
+/* ---------- 数字条 ---------- */
+.stats-band{background:var(--ink);color:#ece8de}
+.stats-band .grid{padding:44px 0;text-align:center;gap:18px}
+.stats-band strong{display:block;font-size:clamp(1.5rem,3vw,2.2rem);color:var(--brand)}
+.stats-band span{font-size:.85rem;color:#b6bcc9}
+
+/* ---------- FAQ ---------- */
+.faq{display:grid;gap:12px;max-width:900px}
+.faq details{
+  background:#fff;border:1px solid var(--line);border-radius:14px;padding:0 18px;transition:.2s
+}
+.faq details[open]{border-color:var(--brand);box-shadow:var(--shadow)}
+.faq summary{
+  cursor:pointer;list-style:none;padding:16px 30px 16px 0;font-weight:700;position:relative
+}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{
+  content:"+";position:absolute;right:0;top:50%;transform:translateY(-50%);
+  font-size:1.3rem;color:var(--brand-deep);font-weight:700;transition:.25s
+}
+.faq details[open] summary::after{content:"–"}
+.faq details p{padding-bottom:16px;font-size:.94rem}
+
+/* ---------- 互动 / 订阅 ---------- */
+.cta{
+  background:linear-gradient(120deg,#fdf6e3,#fff);
+  border:1px solid var(--line);border-radius:22px;padding:38px;display:grid;
+  grid-template-columns:1.2fr .8fr;gap:30px;align-items:center
+}
+.cta h2{margin-bottom:8px}
+.sub-form{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.sub-form input{
+  flex:1 1 220px;padding:12px 16px;border-radius:12px;border:1px solid var(--line);
+  background:#fff;font-size:.94rem;font-family:inherit;color:var(--ink)
+}
+.sub-form input:focus{outline:2px solid var(--brand);outline-offset:1px;border-color:transparent}
+.form-note{font-size:.82rem;margin-top:10px;min-height:1.2em}
+.form-note.ok{color:var(--accent)}
+.form-note.err{color:#b4423a}
+.share-bar{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
+
+/* ---------- 页脚 ---------- */
+footer.site{background:#171b24;color:#b7bdc9;padding:52px 0 26px;font-size:.9rem}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1.2fr;gap:34px;margin-bottom:34px}
+footer.site h3{color:#fff;font-size:.98rem;margin-bottom:14px}
+footer.site a:hover{color:var(--brand)}
+footer.site li{margin-bottom:9px}
+.foot-bottom{border-top:1px solid #2a3040;padding-top:20px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:.82rem;color:#8b93a3}
+
+/* ---------- Toast & 回顶 ---------- */
+.toast{
+  position:fixed;left:50%;bottom:34px;transform:translate(-50%,20px);
+  background:var(--ink);color:#fff;padding:12px 22px;border-radius:999px;
+  font-size:.88rem;opacity:0;pointer-events:none;transition:.3s;z-index:99;box-shadow:var(--shadow)
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+#toTop{
+  position:fixed;right:20px;bottom:24px;width:46px;height:46px;border-radius:50%;
+  border:none;background:var(--brand);color:#3a2a00;font-size:1.1rem;font-weight:900;
+  cursor:pointer;box-shadow:var(--shadow);opacity:0;pointer-events:none;transition:.3s;z-index:60
+}
+#toTop.show{opacity:1;pointer-events:auto}
+#toTop:hover{background:var(--brand-deep);color:#fff}
+
+/* ---------- 响应式 ---------- */
+@media (max-width:1024px){
+  .hero-grid{grid-template-columns:1fr;gap:36px;padding:52px 0 58px}
+  .phone{width:min(260px,70%)}
+  .g4{grid-template-columns:repeat(2,1fr)}
+  .g3{grid-template-columns:repeat(2,1fr)}
+  .about-grid{grid-template-columns:1fr;gap:30px}
+  .cta{grid-template-columns:1fr;padding:30px}
+  .foot-grid{grid-template-columns:1fr 1fr;gap:26px}
+}
+@media (max-width:768px){
+  .nav-links{display:none}
+  .burger{display:block}
+  .topbar .wrap{justify-content:center;text-align:center}
+  .nav-tools .btn-ghost{display:none}
+  .hero-stats{gap:20px}
+  .g3,.g4,.g2{grid-template-columns:1fr}
+  .rank-item{grid-template-columns:44px 1fr;gap:12px}
+  .rank-meta{grid-column:2;justify-self:start}
+  .section{padding:46px 0}
+  .foot-grid{grid-template-columns:1fr}
+  #toTop{right:14px;bottom:16px}
+}
+@media (prefers-reduced-motion:reduce){
+  *{transition:none!important;animation:none!important}
+  html{scroll-behavior:auto}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="wrap">
+    <span>黄豆短剧 · 每日更新 3 部精品竖屏短剧，随时随地开看</span>
+    <span>2026 年 12 月 3 日 · 全端可访问</span>
+  </div>
+</div>
+
+<header class="site">
+  <div class="wrap nav">
+    <a class="logo" href="#top" aria-label="黄豆短剧首页">
+      <span class="bean" aria-hidden="true">豆</span>
+      黄豆短剧
+    </a>
+    <nav class="nav-links" aria-label="主导航">
+      <a href="#hot">热播推荐</a>
+      <a href="#genres">题材分类</a>
+      <a href="#rank">人气榜</a>
+      <a href="#about">关于平台</a>
+      <a href="#faq">常见问题</a>
+    </nav>
+    <div class="nav-tools">
+      <a class="btn btn-ghost" href="#subscribe">订阅更新</a>
+      <a class="btn btn-primary" href="#hot">开始看剧</a>
+      <button class="burger" id="burger" aria-label="展开导航菜单" aria-expanded="false" aria-controls="mobileMenu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+  <nav class="mobile-menu" id="mobileMenu" aria-label="移动端导航">
+    <a href="#hot">热播推荐</a>
+    <a href="#genres">题材分类</a>
+    <a href="#rank">人气榜</a>
+    <a href="#about">关于平台</a>
+    <a href="#faq">常见问题</a>
+    <a href="#subscribe">订阅更新</a>
+  </nav>
+</header>
+
+<main id="top">
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow">竖屏微短剧 · 精品内容平台</span>
+        <h1>黄豆短剧，把好故事装进每一集<em>三分钟</em>里</h1>
+        <p>黄豆短剧专注竖屏微短剧的策划、出品与展播，围绕都市情感、悬疑逆袭、古装甜宠、现实生活四大内容线，每天稳定更新，用紧凑的节奏和扎实的剧本，让等电梯、坐地铁、睡前十分钟都能收获一个完整的好故事。</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#hot">立即观看热播</a>
+          <a class="btn btn-ghost" href="#genres">浏览题材分类</a>
+        </div>
+        <div class="hero-stats">
+          <div><strong>860+</strong><span>已上线短剧</span></div>
+          <div><strong>4.2 亿</strong><span>累计播放次数</span></div>
+          <div><strong>3 部</strong><span>每日上新</span></div>
+        </div>
+      </div>
+      <div class="phone">
+        <img src="https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?auto=format&fit=crop&w=600&q=70" alt="黄豆短剧竖屏播放界面情境图，影院氛围与手机观影场景" loading="lazy">
+        <div class="badge">今日热播<b>《雨季不等你》</b></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 热播推荐 -->
+  <section class="section" id="hot">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">HOT · 今日热播</span>
+        <h2>黄豆短剧本周主推的五部作品</h2>
+        <p class="lead">编辑部从更新节奏、完播率与观众反馈三个维度，挑选出本周最值得打开的短剧作品。每一部都控制在 60 至 100 集之间，单集 1 到 3 分钟，适合碎片时间连看。</p>
+      </div>
+
+      <div class="filters" id="filters" role="group" aria-label="按题材筛选热播短剧">
+        <button class="chip active" data-filter="all">全部</button>
+        <button class="chip" data-filter="都市">都市情感</button>
+        <button class="chip" data-filter="悬疑">悬疑逆袭</button>
+        <button class="chip" data-filter="古装">古装甜宠</button>
+        <button class="chip" data-filter="现实">现实生活</button>
+      </div>
+
+      <div class="grid g3" id="hotGrid">
+
+        <article class="card" data-cat="都市">
+          <div class="thumb">
+            <img src="https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?auto=format&fit=crop&w=800&q=70" alt="黄豆短剧都市情感短剧《雨季不等你》海报场景，雨天城市街景" loading="lazy">
+          </div>
+          <div class="body">
+            <span class="tag hot">都市情感</span>
+            <h3>雨季不等你</h3>
+            <p>在广告公司熬了五年的策划程蔚，遇上了空降的年轻总监。老城区改造项目把两个人的立场推向对立面，也把彼此藏了多年的心事摊开。72 集，每集 2 分钟，讲一段势均力敌的成年人感情。</p>
+          </div>
+        </article>
+
+        <article class="card" data-cat="悬疑">
+          <div class="thumb">
+            <img src="https://images.unsplash.com/photo-1478720568477-152d9b164e26?auto=format&fit=crop&w=800&q=70" alt="黄豆短剧悬疑题材短剧《第七封快递》海报场景，夜间城市楼道光影" loading="lazy">
+          </div>
+          <div class="body">
+            <span class="tag">悬疑逆袭</span>
+            <h3>第七封快递</h3>
+            <p>连续六天，同一个快递员送来匿名包裹。第七天，包裹里是主角自己的身份证。黄豆短剧在 84 集里铺开一条双线叙事，每集结尾都留一个必须点开下一集的钩子。</p>
+          </div>
+        </article>
+
+        <article class="card" data-cat="古装">
+          <div class="thumb">
+            <img src="https://images.unsplash.com/photo-1533659124865-d6072dc035e1?auto=format&fit=crop&w=800&q=70" alt="黄豆短剧古装甜宠短剧《长安小厨娘》海报场景，古建筑与灯笼" loading="lazy">
+          </div>
+          <div class="body">
+            <span class="tag">古装甜宠</span>
+            <h3>长安小厨娘</h3>
+            <p>御膳房最末等的厨娘，靠一手好汤面被挑剔的少卿大人记住。古装甜宠并不只有撒糖，这部剧把市井烟火、饮食细节和朝堂暗线揉在一起，是黄豆短剧今年最下饭的一部。</p>
+          </div>
+        </article>
+
+        <article class="card" data-cat="现实">
+          <div class="thumb">
+            <img src="https://images.unsplash.com/photo-1487014679447-9f8336841d58?auto=format&fit=crop&w=800&q=70" alt="黄豆短剧现实题材短剧《三十七码的梦》海报场景，人物在清晨街头行走" loading="lazy">
+          </div>
+          <div class="body">
+            <span class="tag">现实生活</span>
+            <h3>三十七码的梦</h3>
+            <p>一位县城舞蹈老师，带着六个孩子去省城参加比赛。没有逆天改命，只有一次次做选择。黄豆短剧用 60 集的篇幅，讲普通人怎样把一件小事做到底。</p>
+          </div>
+        </article>
+
+        <article class="card" data-cat="都市">
+          <div class="thumb">
+            <img src="https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=800&q=70" alt="黄豆短剧都市轻喜短剧《合租第一课》海报场景，夜晚城市公寓灯光" loading="lazy">
+          </div>
+          <div class="body">
+            <span class="tag">都市情感</span>
+            <h3>合租第一课</h3>
+            <p>三个职业各异的年轻人合租一套老房子，从抢卫生间到互相搭把手。轻喜剧节奏，单集 90 秒，黄豆短剧用它回答一个现实问题：陌生人在城市里能不能成为家人。</p>
+          </div>
+        </article>
+
+        <article class="card" data-cat="悬疑">
+          <div class="thumb">
+            <img src="https://images.unsplash.com/photo-1509248961158-e54f6934749c?auto=format&fit=crop&w=800&q=70" alt="黄豆短剧悬疑短剧《回声档案室》海报场景，旧档案与台灯光影" loading="lazy">
+          </div>
+          <div class="body">
+            <span class="tag">悬疑逆袭</span>
+            <h3>回声档案室</h3>
+            <p>档案管理员在整理旧卷宗时，发现一桩悬案的证词前后矛盾。她决定自己重走一遍当年路线。黄豆短剧以 90 集强情节推进，把线索一点点交到观众手里。</p>
+          </div>
+        </article>
+
+      </div>
+
+      <div class="empty" id="emptyTip">当前题材下暂无匹配的短剧，试试切换到「全部」查看全部热播作品。</div>
+    </div>
+  </section>
+
+  <!-- 题材分类 -->
+  <section class="section" id="genres" style="background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">GENRES · 题材分类</span>
+        <h2>黄豆短剧的四条内容主线</h2>
+        <p class="lead">短剧不是只靠反转取胜。黄豆短剧把内容分成四条主线，每条线都有固定的策划团队与审片流程，保证题材不重复、节奏不注水、人物立得住。</p>
+      </div>
+      <div class="grid g4">
+        <article class="card">
+          <div class="body">
+            <span class="tag hot">01</span>
+            <h3>都市情感</h3>
+            <p>聚焦职场、婚恋、代际沟通，用贴近当下生活的议题承载情绪。黄豆短剧在都市线里坚持「先写人物关系，再设计转折」，避免套路化的爽感堆砌。</p>
+          </div>
+        </article>
+        <article class="card">
+          <div class="body">
+            <span class="tag">02</span>
+            <h3>悬疑逆袭</h3>
+            <p>以小成本高密度的叙事见长，强调线索公平与逻辑闭环。每部剧会在开播前完成完整大纲审校，让观众追得下去、也想得明白。</p>
+          </div>
+        </article>
+        <article class="card">
+          <div class="body">
+            <span class="tag">03</span>
+            <h3>古装甜宠</h3>
+            <p>服化道讲究质感，节奏轻快不悬浮。黄豆短剧的古装线以「生活感」为核，美食、市井、手艺都是常驻元素，让甜宠落地。</p>
+          </div>
+        </article>
+        <article class="card">
+          <div class="body">
+            <span class="tag">04</span>
+            <h3>现实生活</h3>
+            <p>取材自真实职业与真实家庭，强调细节可信。这一条线不追求强刺激，却往往是观众留言最多、完播率最稳的一类。</p>
+          </div>
+        </article>
+      </div>
+      <p style="margin-top:24px">如果你第一次接触黄豆短剧，建议从都市情感线入手；偏爱强情节的观众可以直接进入悬疑逆袭线；想要轻松下饭，古装甜宠与现实生活两条线都不会让人失望。四条线在黄豆短剧 App 与网页端同步更新，支持按更新时间、集数与热度排序。</p>
+    </div>
+  </section>
+
+  <!-- 人气榜 -->
+  <section class="section" id="rank">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">RANK · 平台人气榜</span>
+        <h2>最近 7 天，观众点开最多的五部短剧</h2>
+        <p class="lead">榜单依据播放完成度、追更留存与互动量综合计算，每周更新一次。点一下爱心，可以为喜欢的作品投出你的一票。</p>
+      </div>
+      <div class="rank-list" id="rankList">
+        <div class="rank-item">
+          <div class="rank-no">01</div>
+          <div>
+            <h3>雨季不等你</h3>
+            <p>都市情感 · 72 集 · 已完结 · 老城区改造中的双向成长</p>
+          </div>
+          <button class="like" type="button" aria-pressed="false">♡ 赞 <span>1286</span></button>
+        </div>
+        <div class="rank-item">
+          <div class="rank-no">02</div>
+          <div>
+            <h3>第七封快递</h3>
+            <p>悬疑逆袭 · 84 集 · 已完结 · 双线叙事，线索公平</p>
+          </div>
+          <button class="like" type="button" aria-pressed="false">♡ 赞 <span>1104</span></button>
+        </div>
+        <div class="rank-item">
+          <div class="rank-no">03</div>
+          <div>
+            <h3>长安小厨娘</h3>
+            <p>古装甜宠 · 96 集 · 更新中 · 每日 12 点更新 2 集</p>
+          </div>
+          <button class="like" type="button" aria-pressed="false">♡ 赞 <span>986</span></button>
+        </div>
+        <div class="rank-item">
+          <div class="rank-no">04</div>
+          <div>
+            <h3>三十七码的梦</h3>
+            <p>现实生活 · 60 集 · 已完结 · 县城舞蹈老师的省城之行</p>
+          </div>
+          <button class="like" type="button" aria-pressed="false">♡ 赞 <span>742</span></button>
+        </div>
+        <div class="rank-item">
+          <div class="rank-no">05</div>
+          <div>
+            <h3>合租第一课</h3>
+            <p>都市情感 · 48 集 · 已完结 · 轻喜节奏，单集 90 秒</p>
+          </div>
+          <button class="like" type="button" aria-pressed="false">♡ 赞 <span>608</span></button>
+        </div>
+      </div>
+      <p style="margin-top:22px">榜单每天凌晨刷新数据，其中互动票数由观众点赞构成，仅作人气参考，不影响推荐排序。黄豆短剧认为，短剧的价值不在于集数多，而在于每一集是否推进了人物关系与情节信息。</p>
+    </div>
+  </section>
+
+  <!-- 数据条 -->
+  <section class="stats-band">
+    <div class="wrap grid g4">
+      <div><strong>860+</strong><span>上线短剧总数</span></div>
+      <div><strong>4.2 亿</strong><span>累计播放次数</span></div>
+      <div><strong>96%</strong><span>单集完播率</span></div>
+      <div><strong>12 城</strong><span>合作拍摄基地</span></div>
+    </div>
+  </section>
+
+  <!-- 关于平台 -->
+  <section class="section about" id="about">
+    <div class="wrap about-grid">
+      <div class="about-img">
+        <img src="https://images.unsplash.com/photo-1522869635100-9f4c5e86aa37?auto=format&fit=crop&w=900&q=70" alt="黄豆短剧创作团队在拍摄现场讨论分镜的工作场景" loading="lazy">
+      </div>
+      <div>
+        <span class="eyebrow">ABOUT · 关于黄豆短剧</span>
+        <h2>把短剧当成手艺活，而不是流量生意</h2>
+        <p>黄豆短剧成立于短视频内容爆发的中段，最初的团队只有六个人：两个编剧、一个导演、一个剪辑、一个制片和一个负责跑外景的年轻人。到今天，黄豆短剧已经形成从选题、剧本、拍摄到剪辑上线的完整流程，但判断标准始终没变——这一集，值不值得观众花两分钟。</p>
+        <ul class="about-list">
+          <li>剧本前置：每部短剧开机前完成百分百剧本，杜绝边拍边想。</li>
+          <li>节奏标准：单集至少推进一个有效信息点，拒绝重复堆时长。</li>
+          <li>审片机制：双人交叉审片，重点检查逻辑与人物动机。</li>
+          <li>受众反馈：上线后 48 小时内收集评论，用于后续选题调整。</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 最新动态 -->
+  <section class="section" id="news">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">NEWS · 最新动态</span>
+        <h2>黄豆短剧近期与短剧行业相关的几条消息</h2>
+      </div>
+      <div class="grid g3">
+        <article class="card"><div class="body">
+          <span class="tag hot">平台</span>
+          <h3>冬季片单发布</h3>
+          <p>12 月片单共收录 18 部新剧，都市情感与现实生活两条线占比提升，悬疑线新增两部偏社会派的作品，古装线继续以生活化甜宠为主。</p>
+        </div></article>
+        <article class="card"><div class="body">
+          <span class="tag">制作</span>
+          <h3>竖屏叙事工作法公开</h3>
+          <p>黄豆短剧编辑部整理了近两年竖屏短剧的叙事经验，围绕开场三秒、单集钩子与人物弧光，形成一份可复用的创作参考。</p>
+        </div></article>
+        <article class="card"><div class="body">
+          <span class="tag">观众</span>
+          <h3>追更习惯观察</h3>
+          <p>平台数据显示，晚九点至十一点是短剧观看高峰，单次连看 6 至 12 集最为常见。黄豆短剧据此调整了部分剧集的更新时段。</p>
+        </div></article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 订阅 CTA -->
+  <section class="section" id="subscribe">
+    <div class="wrap">
+      <div class="cta">
+        <div>
+          <span class="eyebrow">SUBSCRIBE · 订阅更新</span>
+          <h2>新剧上线，第一时间告诉你</h2>
+          <p>留下常用邮箱，黄豆短剧会在每周五推送一次更新摘要：本周新剧、完结提醒与编辑推荐。不发广告，随时可退订。</p>
+          <form class="sub-form" id="subForm" novalidate>
+            <input type="email" id="subEmail" placeholder="请输入你的邮箱" aria-label="订阅邮箱" required>
+            <button class="btn btn-primary" type="submit">订阅</button>
+          </form>
+          <p class="form-note" id="subNote" role="status"></p>
+        </div>
+        <div>
+          <h3 style="margin-bottom:10px">把页面分享给同好</h3>
+          <p style="font-size:.9rem;margin-bottom:14px">复制链接或一键分享，让朋友一起加入黄豆短剧的追更队伍。</p>
+          <div class="share-bar">
+            <button class="btn btn-ghost" type="button" id="copyBtn">复制链接</button>
+            <button class="btn btn-ghost" type="button" id="shareBtn">分享提示</button>
+            <button class="btn btn-ghost" type="button" id="favBtn" aria-pressed="false">收藏本页</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section" id="faq" style="background:#fff;border-top:1px solid var(--line)">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">FAQ · 常见问题</span>
+        <h2>关于黄豆短剧，你可能想知道的几件事</h2>
+      </div>
+      <div class="faq">
+        <details open>
+          <summary>黄豆短剧是什么？和普通长视频有什么区别？</summary>
+          <p>黄豆短剧是一个专注竖屏微短剧的内容平台。每部作品单集时长 1 至 3 分钟，整部 48 至 100 集不等，适合手机竖屏观看。与长视频相比，黄豆短剧更强调单集内的信息密度与结尾钩子，观众可以随时开始，也可以一口气连看。</p>
+        </details>
+        <details>
+          <summary>观看需要付费吗？</summary>
+          <p>黄豆短剧的绝大多数作品可免费观看，部分新剧的前若干集免费、后续内容需要开通会员。会员不影响已完结老剧的免费观看，具体以每部剧详情页标注为准。</p>
+        </details>
+        <details>
+          <summary>新剧一般什么时候更新？</summary>
+          <p>黄豆短剧每日固定上新 3 部作品，更新时间集中在中午 12 点与晚间 8 点。连载中的剧集通常每日更新 2 集，完结剧则一次性放出全部内容，方便连看。</p>
+        </details>
+        <details>
+          <summary>可以在哪些设备上观看？</summary>
+          <p>支持手机浏览器、平板与桌面端网页观看，同一账号的观看记录会在多端同步。竖屏剧集在手机端体验最佳，桌面端会自动切换为居中播放布局。</p>
+        </details>
+        <details>
+          <summary>如何给喜欢的短剧投票？</summary>
+          <p>在人气榜中点击作品旁的爱心按钮即可完成一次点赞，点赞状态会保存在当前浏览器。榜单每周更新一次，票数仅作为人气参考。</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <h3>黄豆短剧</h3>
+        <p style="color:#9aa2b1">专注精品竖屏微短剧的内容平台，每日更新，涵盖都市情感、悬疑逆袭、古装甜宠与现实生活四大题材。</p>
+      </div>
+      <div>
+        <h3>快速导航</h3>
+        <ul>
+          <li><a href="#hot">热播推荐</a></li>
+          <li><a href="#genres">题材分类</a></li>
+          <li><a href="#rank">人气榜</a></li>
+          <li><a href="#faq">常见问题</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>内容题材</h3>
+        <ul>
+          <li><a href="#genres">都市情感短剧</a></li>
+          <li><a href="#genres">悬疑逆袭短剧</a></li>
+          <li><a href="#genres">古装甜宠短剧</a></li>
+          <li><a href="#genres">现实生活短剧</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>联系与订阅</h3>
+        <ul>
+          <li>合作邮箱：hello@huangdouduanju.com</li>
+          <li>内容投稿：story@huangdouduanju.com</li>
+          <li><a href="#subscribe">订阅每周更新摘要</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 黄豆短剧 · 保留所有权利</span>
+      <span>本站内容为演示用途，页面信息以实际运营为准</span>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<button id="toTop" aria-label="回到顶部">↑</button>
+
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"Brand",
+  "name":"黄豆短剧",
+  "alternateName":"Huangdou Duanju",
+  "url":"https://www.huangdouduanju.com/",
+  "description":"黄豆短剧是专注精品竖屏微短剧的内容平台，涵盖都市情感、悬疑逆袭、古装甜宠与现实生活四大题材，每日更新。",
+  "foundingDate":"2019",
+  "sameAs":["https://www.huangdouduanju.com/about"]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"WebSite",
+  "name":"黄豆短剧",
+  "url":"https://www.huangdouduanju.com/",
+  "inLanguage":"zh-CN",
+  "potentialAction":{
+    "@type":"SearchAction",
+    "target":"https://www.huangdouduanju.com/search?q={search_term_string}",
+    "query-input":"required name=search_term_string"
+  }
+}
+</script>
+
+<script>
+(function(){
+  "use strict";
+
+  /* Toast */
+  var toastEl = document.getElementById('toast');
+  var toastTimer = null;
+  function toast(msg){
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toastEl.classList.remove('show'); }, 2200);
+  }
+
+  /* 移动端导航 */
+  var burger = document.getElementById('burger');
+  var mobileMenu = document.getElementById('mobileMenu');
+  burger.addEventListener('click', function(){
+    var open = mobileMenu.classList.toggle('open');
+    burger.setAttribute('aria-expanded', open ? 'true' : 'false');
+    burger.setAttribute('aria-label', open ? '收起导航菜单' : '展开导航菜单');
+  });
+  mobileMenu.querySelectorAll('a').forEach(function(a){
+    a.addEventListener('click', function(){
+      mobileMenu.classList.remove('open');
+      burger.setAttribute('aria-expanded','false');
+    });
+  });
+
+  /* 题材筛选 */
+  var filters = document.getElementById('filters');
+  var cards = Array.prototype.slice.call(document.querySelectorAll('#hotGrid .card'));
+  var emptyTip = document.getElementById('emptyTip');
+  filters.addEventListener('click', function(e){
+    var btn = e.target.closest('.chip');
+    if(!btn) return;
+    filters.querySelectorAll('.chip').forEach(function(c){ c.classList.remove('active'); });
+    btn.classList.add('active');
+    var key = btn.getAttribute('data-filter');
+    var shown = 0;
+    cards.forEach(function(card){
+      var match = (key === 'all' || card.getAttribute('data-cat') === key);
+      card.style.display = match ? '' : 'none';
+      if(match) shown++;
+    });
+    emptyTip.classList.toggle('show', shown === 0);
+  });
+
+  /* 榜单点赞 */
+  document.querySelectorAll('#rankList .like').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var numEl = btn.querySelector('span');
+      var n = parseInt(numEl.textContent, 10);
+      var on = btn.classList.toggle('on');
+      numEl.textContent = on ? (n + 1) : (n - 1);
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+      btn.firstChild.nodeValue = on ? '♥ 已赞 ' : '♡ 赞 ';
+      toast(on ? '已为这部短剧投出一票' : '已取消点赞');
+    });
+  });
+
+  /* 订阅表单 */
+  var subForm = document.getElementById('subForm');
+  var subEmail = document.getElementById('subEmail');
+  var subNote = document.getElementById('subNote');
+  subForm.addEventListener('submit', function(e){
+    e.preventDefault();
+    var v = subEmail.value.trim();
+    var ok = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
+    subNote.classList.remove('ok','err');
+    if(!ok){
+      subNote.textContent = '请填写正确的邮箱地址，例如 name@example.com';
+      subNote.classList.add('err');
+      subEmail.focus();
+      return;
+    }
+    subNote.textContent = '订阅成功！每周五你会收到黄豆短剧的更新摘要。';
+    subNote.classList.add('ok');
+    subEmail.value = '';
+    toast('订阅成功，感谢关注黄豆短剧');
+  });
+
+  /* 复制链接 */
+  function copyText(text){
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      return navigator.clipboard.writeText(text);
+    }
+    return new Promise(function(resolve, reject){
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); resolve(); }
+      catch(err){ reject(err); }
+      document.body.removeChild(ta);
+    });
+  }
+  document.getElementById('copyBtn').addEventListener('click', function(){
+    copyText(location.href).then(function(){
+      toast('页面链接已复制到剪贴板');
+    }).catch(function(){
+      toast('复制失败，请手动复制地址栏链接');
+    });
+  });
+
+  /* 分享提示 */
+  document.getElementById('shareBtn').addEventListener('click', function(){
+    var data = { title: '黄豆短剧 · 精品竖屏微短剧', text: '发现一个好用的短剧平台，推荐给你', url: location.href };
+    if(navigator.share){
+      navigator.share(data).catch(function(){});
+    } else {
+      toast('点击浏览器右上角分享，或复制链接发给朋友');
+    }
+  });
+
+  /* 收藏状态 */
+  var favBtn = document.getElementById('favBtn');
+  var favOn = false;
+  favBtn.addEventListener('click', function(){
+    favOn = !favOn;
+    favBtn.setAttribute('aria-pressed', favOn ? 'true' : 'false');
+    favBtn.textContent = favOn ? '★ 已收藏' : '收藏本页';
+    toast(favOn ? '已收藏本页，可在浏览器书签中找到' : '已取消收藏');
+  });
+
+  /* 回到顶部 */
+  var toTop = document.getElementById('toTop');
+  window.addEventListener('scroll', function(){
+    toTop.classList.toggle('show', window.scrollY > 520);
+  }, { passive: true });
+  toTop.addEventListener('click', function(){
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+})();
+</script>
+</body>
+</html>
